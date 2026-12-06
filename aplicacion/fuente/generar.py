@@ -673,7 +673,7 @@ metodologia = f"""
           <ul class="chulos">
             <li><strong>Dueña del producto:</strong> Liliana Reina Garzón, que además es secretaria académica de Colyarima y conoce el proceso de primera mano.</li>
             <li><strong>Equipo de desarrollo y pruebas:</strong> Liliana Reina Garzón y Jean Carlos Sandoval Rosas.</li>
-            <li><strong>Usuarios que prueban:</strong> personas de la comunidad que hacen el papel de portería, acudiente y coordinación.</li>
+            <li><strong>Usuarios que prueban:</strong> docentes, acudientes y el coordinador del colegio.</li>
             <li><strong>Reunión diaria de 15 minutos:</strong> qué hice, qué voy a hacer y qué me frena. Quien no puede conectarse deja su reporte por escrito.</li>
             <li><strong>Límite de trabajo:</strong> máximo {AGIL['wip']['En curso']} tarjetas en curso y {AGIL['wip']['En pruebas']} en pruebas. Si la columna está llena, se termina algo antes de empezar otra cosa.</li>
           </ul>
@@ -704,7 +704,7 @@ metodologia = f"""
         <div class="col-lg-6">
           <h2>Pruebas</h2>
           <p><strong>Automáticas.</strong> Antes de publicar, unos scripts con Playwright abren la aplicación en un navegador sin ventana y recorren cada rol. En el sprint 3 sumamos una revisión de accesibilidad con axe-core sobre las 21 páginas: encontró 63 fallas de contraste y, después de corregirlas, ninguna.</p>
-          <p><strong>Con usuarios.</strong> Personas de la comunidad hacen cuatro tareas en la demostración sin que les expliquemos cómo, mientras anotamos dónde dudan. Lo que encontramos se registra como issue con la etiqueta "prueba de usuario".</p>
+          <p><strong>Con usuarios.</strong> El 5 de diciembre de 2026 tres personas del colegio probaron la demostración sin explicación previa: una docente registró ingresos y novedades en portería, un acudiente de 8.° envió una excusa y el coordinador revisó el tablero de asistencia y riesgo. Los tres terminaron su tarea y la encontraron clara y práctica. El coordinador pidió dos funciones nuevas, el observador del estudiante y la nota de comportamiento totalizada al final del periodo, que entraron al tablero como HU-18 y HU-19 con la etiqueta "prueba de usuario".</p>
         </div>
         <div class="col-lg-6">
           <h2>Cambios que pidió el colegio</h2>
@@ -713,6 +713,7 @@ metodologia = f"""
             <li>Marcar quién repite o no continúa antes de iniciar el año y volver a cargar el Consolidado.</li>
             <li>Cargar un fondo propio para el carnet.</li>
             <li>Activar la cuenta del acudiente sin ir al colegio.</li>
+            <li>Observador del estudiante y nota de comportamiento totalizada (pedidos en la prueba con el coordinador).</li>
           </ul>
           <p class="small">Cada pedido entró como tarjeta al tablero y se atendió en el sprint siguiente, sin rehacer el plan completo.</p>
         </div>

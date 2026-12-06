@@ -292,6 +292,38 @@
       "puntos": 8,
       "sprint": null,
       "estado": "Pendiente"
+    },
+    {
+      "id": "HU-18",
+      "rol": "coordinador",
+      "quiero": "llevar el observador del estudiante dentro de la aplicación",
+      "para": "que la valoración de comportamiento salga del mismo sistema y no de un cuaderno aparte",
+      "criterios": [
+        "Coordinación y docentes registran observaciones por tipo (1, 2 y 3).",
+        "Cada observación queda en el expediente del estudiante.",
+        "El acudiente ve que hay una observación, sin datos sensibles en el aviso."
+      ],
+      "prioridad": "Alta",
+      "puntos": 8,
+      "sprint": 4,
+      "estado": "Pendiente",
+      "origen": "Prueba con usuarios del 5 de diciembre de 2026 (coordinador)"
+    },
+    {
+      "id": "HU-19",
+      "rol": "coordinador",
+      "quiero": "sacar al final de cada periodo la nota de comportamiento ya totalizada por lista",
+      "para": "no tener que contar a mano llegadas tarde y observaciones",
+      "criterios": [
+        "Se parte de una nota base y se descuentan puntos configurables por novedad (por ejemplo, 3 por cada llegada tarde y 10 por una observación tipo 2).",
+        "Ejemplo de aceptación: 3 llegadas tarde y una observación tipo 2 dejan la nota en 31 sobre 50.",
+        "Se imprime o descarga la lista del grupo con la nota de cada estudiante."
+      ],
+      "prioridad": "Alta",
+      "puntos": 5,
+      "sprint": 4,
+      "estado": "Pendiente",
+      "origen": "Prueba con usuarios del 5 de diciembre de 2026 (coordinador)"
     }
   ],
   "errores": [
