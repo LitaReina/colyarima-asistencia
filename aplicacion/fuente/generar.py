@@ -674,7 +674,7 @@ metodologia = f"""
             <li><strong>Dueña del producto:</strong> Liliana Reina Garzón, que además es secretaria académica de Colyarima y conoce el proceso de primera mano.</li>
             <li><strong>Equipo de desarrollo y pruebas:</strong> Liliana Reina Garzón y Jean Carlos Sandoval Rosas.</li>
             <li><strong>Usuarios que prueban:</strong> docentes, acudientes y el coordinador del colegio.</li>
-            <li><strong>Reunión diaria de 15 minutos:</strong> qué hice, qué voy a hacer y qué me frena. Quien no puede conectarse deja su reporte por escrito.</li>
+            <li><strong>Reuniones por llamada:</strong> revisamos el avance (qué hice, qué voy a hacer, qué me frena) y acordamos qué mejorar. En el sprint 3 hubo llamadas casi diarias del 1 al 5 de diciembre.</li>
             <li><strong>Límite de trabajo:</strong> máximo {AGIL['wip']['En curso']} tarjetas en curso y {AGIL['wip']['En pruebas']} en pruebas. Si la columna está llena, se termina algo antes de empezar otra cosa.</li>
           </ul>
         </div>
