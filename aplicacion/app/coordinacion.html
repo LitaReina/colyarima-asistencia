@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coordinación · Asistencia Colyarima</title>
+  <meta name="theme-color" content="#083f6e">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../img/escudo.png">
+  <link rel="stylesheet" href="../vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="demo-body">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="barra-demo py-1">
+    <div class="container d-flex flex-wrap gap-2 justify-content-between align-items-center small">
+      <span><i class="bi bi-info-circle-fill text-warning"></i> Modo demostración con datos ficticios.</span>
+      <span class="d-flex gap-3"><a href="index.html" class="link-dark fw-semibold">Cambiar de rol</a><button class="btn btn-link btn-sm p-0 link-dark" data-reiniciar-demo>Reiniciar datos</button></span>
+    </div>
+  </div>
+  <nav class="navbar barra-app">
+    <div class="container">
+      <span class="navbar-brand"><img src="../img/escudo.png" alt="" width="34" height="36"> Asistencia Colyarima</span>
+      <div class="d-flex align-items-center gap-2">
+        <span class="rol" data-rol>Coordinación</span>
+        <span class="small d-none d-md-inline" data-usuario></span>
+        <button class="btn btn-sm btn-outline-light" data-salir><i class="bi bi-box-arrow-right"></i> Salir</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4" id="contenido">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+      <div><h1 class="h3 mb-0">Panel del día</h1><p class="text-secondary mb-0" id="fecha-hoy"></p></div>
+      <div class="d-flex flex-wrap gap-2"><a class="btn btn-danger btn-sm" href="seguimiento.html"><i class="bi bi-signpost-split"></i> Ruta de deserción</a><a class="btn btn-outline-primary btn-sm" href="tablero.html"><i class="bi bi-bar-chart"></i> Tablero</a><a class="btn btn-outline-primary btn-sm" href="novedades.html"><i class="bi bi-patch-check"></i> Permisos y horarios</a><a class="btn btn-outline-primary btn-sm" href="salidas.html"><i class="bi bi-box-arrow-right"></i> Salidas</a><a class="btn btn-outline-primary btn-sm" href="calendario.html"><i class="bi bi-calendar3"></i> Calendario</a><a class="btn btn-primary btn-sm" href="reportes.html"><i class="bi bi-file-earmark-bar-graph"></i> Reportes por fechas</a>
+      <button class="btn btn-outline-primary btn-sm" id="btn-actualizar"><i class="bi bi-arrow-clockwise"></i> Actualizar</button></div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="kpi verde"><div class="numero" id="k-asistencia">0 %</div><div class="etiqueta">Asistencia de hoy</div></div></div>
+      <div class="col-6 col-lg-3"><div class="kpi rojo"><div class="numero" id="k-faltan">0</div><div class="etiqueta">Sin registro de ingreso</div></div></div>
+      <div class="col-6 col-lg-3"><div class="kpi ambar"><div class="numero" id="k-novedades">0</div><div class="etiqueta">Novedades de portería</div></div></div>
+      <div class="col-6 col-lg-3"><div class="kpi azul"><div class="numero" id="k-excusas">0</div><div class="etiqueta">Excusas por revisar</div></div></div>
+    </div>
+
+    <div id="alertas"></div>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <section class="panel mb-4" aria-labelledby="t-nov">
+          <h2 id="t-nov"><i class="bi bi-list-ul"></i> Novedades de hoy</h2>
+          <div class="table-responsive tabla-colyarima">
+            <table class="table table-sm mb-0">
+              <thead><tr><th scope="col">Hora</th><th scope="col">Estudiante</th><th scope="col">Novedad</th><th scope="col">Acudiente</th></tr></thead>
+              <tbody id="tabla-novedades"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="t-exc">
+          <h2 id="t-exc"><i class="bi bi-file-earmark-medical"></i> Excusas por revisar</h2>
+          <div id="lista-excusas"></div>
+        </section>
+      </div>
+      <div class="col-lg-5">
+        <section class="panel mb-4" aria-labelledby="t-rein">
+          <h2 id="t-rein"><i class="bi bi-arrow-repeat"></i> Reincidencia: 3 anotaciones seguidas</h2>
+          <ul class="list-group list-group-flush" id="lista-reincidentes"></ul>
+        </section>
+        <section class="panel" aria-labelledby="t-bit">
+          <h2 id="t-bit"><i class="bi bi-journal-text"></i> Bitácora reciente</h2>
+          <ul class="list-unstyled small mb-0" id="lista-bitacora"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/datos-demo.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/demo/base.js"></script>
+  <script src="js/demo/sesion.js"></script>
+  <script src="js/demo/porteria.js"></script>
+  <script src="js/demo/coordinacion.js"></script>
+  <script src="js/demo/reportes.js"></script>
+  <script src="js/demo/secretaria.js"></script>
+  <script src="js/demo/acudiente.js"></script>
+  <script src="js/demo/docente.js"></script>
+  <script src="js/demo/ruta.js"></script>
+  <script src="js/demo/calendario.js"></script>
+  <script src="js/demo/academico.js"></script>
+  <script src="js/demo/novedades.js"></script>
+  <script src="js/demo/vigilancia.js"></script>
+  <script src="js/demo/salidas.js"></script>
+  <script src="js/demo/carnets.js"></script>
+  <script src="js/demo/activacion.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/coordinacion.js"></script>
+</body>
+</html>

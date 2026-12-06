@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportes · Asistencia Colyarima</title>
+  <meta name="theme-color" content="#083f6e">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../img/escudo.png">
+  <link rel="stylesheet" href="../vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="demo-body">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="barra-demo py-1 no-imprimir">
+    <div class="container d-flex flex-wrap gap-2 justify-content-between align-items-center small">
+      <span><i class="bi bi-info-circle-fill text-warning"></i> Modo demostración con datos ficticios.</span>
+      <a href="index.html" class="link-dark fw-semibold">Cambiar de rol</a>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand barra-app no-imprimir">
+    <div class="container flex-wrap gap-2">
+      <span class="navbar-brand"><img src="../img/escudo.png" alt="" width="34" height="36"> Asistencia Colyarima</span>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <a class="btn btn-sm btn-outline-light" id="volver" href="coordinacion.html"><i class="bi bi-arrow-left"></i> Volver</a>
+        <span class="rol" data-rol>Coordinación</span>
+        <button class="btn btn-sm btn-outline-light" data-salir><i class="bi bi-box-arrow-right"></i> Salir</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4" id="contenido">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+      <div><h1 class="h3 mb-0">Reportes</h1><p class="text-secondary mb-0 no-imprimir">Elija el rango de fechas y, si quiere, la sede o el grupo.</p></div>
+    </div>
+
+    <form class="panel mb-4 no-imprimir" id="filtros" aria-label="Filtros del reporte">
+      <div class="row g-3 align-items-end">
+        <div class="col-6 col-md-3"><label class="form-label" for="desde">Desde</label><input class="form-control" type="date" id="desde" required></div>
+        <div class="col-6 col-md-3"><label class="form-label" for="hasta">Hasta</label><input class="form-control" type="date" id="hasta" required></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="sede">Sede</label><select class="form-select" id="sede"><option value="">Todas</option></select></div>
+        <div class="col-6 col-md-2"><label class="form-label" for="grupo">Grupo</label><select class="form-select" id="grupo"><option value="">Todos</option></select></div>
+        <div class="col-md-2 d-grid"><button class="btn btn-primary" type="submit"><i class="bi bi-funnel"></i> Generar</button></div>
+      </div>
+      <fieldset class="mt-3">
+        <legend class="form-label fs-6 fw-semibold mb-1">Planilla por grupo</legend>
+        <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="vista" id="v-totales" value="totales" checked><label class="form-check-label" for="v-totales">Solo totales (T, U, C por estudiante)</label></div>
+        <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="vista" id="v-dias" value="dias"><label class="form-check-label" for="v-dias">Detalle por día (una columna por fecha)</label></div>
+        <div class="form-text mt-0">Para un periodo completo use "Solo totales". Si el rango pasa de 15 días de clase, se elige solo.</div>
+      </fieldset>
+      <div class="d-flex flex-wrap gap-2 mt-3 small">
+        <span class="text-secondary">Rangos rápidos:</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-rango="hoy">Hoy</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-rango="semana">Esta semana</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-rango="mes">Este mes</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-rango="15">Últimos 15 días</button>
+      </div>
+    </form>
+
+    <div id="resultado" hidden>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <ul class="nav nav-pills no-imprimir" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#r-planilla" type="button" role="tab" aria-controls="r-planilla" aria-selected="true">Planilla por grupo</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#r-resumen" type="button" role="tab" aria-controls="r-resumen" aria-selected="false">Resumen por grupo</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#r-otras" type="button" role="tab" aria-controls="r-otras" aria-selected="false">Otras novedades</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#r-inasistencias" type="button" role="tab" aria-controls="r-inasistencias" aria-selected="false">Inasistencias</button></li>
+        </ul>
+        <div class="d-flex gap-2 no-imprimir">
+          <button class="btn btn-success btn-sm" id="btn-excel"><i class="bi bi-file-earmark-excel"></i> Descargar Excel</button>
+          <button class="btn btn-outline-secondary btn-sm" id="btn-imprimir"><i class="bi bi-printer"></i> Imprimir o PDF</button>
+        </div>
+      </div>
+      <p class="mb-3" id="titulo-reporte"></p>
+      <div class="tab-content">
+        <section class="tab-pane fade show active" id="r-planilla" role="tabpanel" aria-label="Planilla por grupo">
+          <p class="small mb-2"><strong>Convenciones:</strong> <span class="letra letra-t">T</span> llegada tarde · <span class="letra letra-u">U</span> uniforme · <span class="letra letra-c">C</span> sin carnet. Las "Otras novedades" son disciplinarias y están en su propia pestaña.</p>
+          <div id="planillas"></div>
+        </section>
+        <section class="tab-pane fade" id="r-resumen" role="tabpanel" aria-label="Resumen por grupo"><div id="resumen"></div></section>
+        <section class="tab-pane fade" id="r-otras" role="tabpanel" aria-label="Otras novedades"><div id="otras"></div></section>
+        <section class="tab-pane fade" id="r-inasistencias" role="tabpanel" aria-label="Inasistencias"><div id="inasistencias"></div></section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../vendor/sheetjs/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/datos-demo.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/demo/base.js"></script>
+  <script src="js/demo/sesion.js"></script>
+  <script src="js/demo/porteria.js"></script>
+  <script src="js/demo/coordinacion.js"></script>
+  <script src="js/demo/reportes.js"></script>
+  <script src="js/demo/secretaria.js"></script>
+  <script src="js/demo/acudiente.js"></script>
+  <script src="js/demo/docente.js"></script>
+  <script src="js/demo/ruta.js"></script>
+  <script src="js/demo/calendario.js"></script>
+  <script src="js/demo/academico.js"></script>
+  <script src="js/demo/novedades.js"></script>
+  <script src="js/demo/vigilancia.js"></script>
+  <script src="js/demo/salidas.js"></script>
+  <script src="js/demo/carnets.js"></script>
+  <script src="js/demo/activacion.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/reportes.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+    <a class="btn btn-sm btn-outline-primary mb-3 no-imprimir" href="#" data-inicio><i class="bi bi-arrow-left"></i> Volver</a>
+    <div id="cargando" class="text-secondary">Cargando expediente…</div>
+    <div id="expediente" hidden>
+      <section class="panel mb-3" aria-labelledby="t-est">
+        <div class="d-flex flex-wrap gap-3 align-items-start justify-content-between">
+          <div class="d-flex gap-3 align-items-center">
+            <span class="avatar" id="avatar"></span>
+            <div><h1 class="h3 mb-0" id="t-est"></h1><p class="mb-0 text-secondary" id="sub-est"></p></div>
+          </div>
+          <div class="d-flex flex-wrap gap-2 no-imprimir">
+            <button class="btn btn-primary btn-sm" id="btn-seguimiento" data-bs-toggle="modal" data-bs-target="#modal-seguimiento"><i class="bi bi-journal-plus"></i> Registrar seguimiento</button>
+            <button class="btn btn-outline-warning btn-sm text-dark" id="btn-senal" data-bs-toggle="modal" data-bs-target="#modal-senal"><i class="bi bi-flag"></i> Señal de riesgo</button>
+            <a class="btn btn-outline-secondary btn-sm" id="btn-imprimir-exp" target="_blank" rel="noopener"><i class="bi bi-printer"></i> Imprimir expediente</a>
+          </div>
+        </div>
+        <div class="row g-3 mt-1" id="datos-est"></div>
+      </section>
+
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-lg"><div class="kpi azul"><div class="numero" id="k-pct"></div><div class="etiqueta">Asistencia desde el inicio de los registros</div></div></div>
+        <div class="col-6 col-lg"><div class="kpi rojo"><div class="numero" id="k-faltas"></div><div class="etiqueta">Faltas sin excusa</div></div></div>
+        <div class="col-6 col-lg"><div class="kpi rojo"><div class="numero" id="k-seguidas"></div><div class="etiqueta">Faltas seguidas sin excusa (racha actual)</div></div></div>
+        <div class="col-6 col-lg"><div class="kpi ambar"><div class="numero" id="k-tardes"></div><div class="etiqueta">Llegadas tarde (periodo)</div></div></div>
+        <div class="col-6 col-lg"><div class="kpi ambar"><div class="numero" id="k-evasiones"></div><div class="etiqueta">Clases evadidas (periodo)</div></div></div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-lg-7">
+          <section class="panel h-100" aria-labelledby="t-ruta">
+            <div class="d-flex flex-wrap justify-content-between gap-2 align-items-center mb-2">
+              <h2 id="t-ruta" class="h5 mb-0"><i class="bi bi-signpost-split"></i> Ruta de prevención de la deserción</h2>
+              <span id="caso-estado"></span>
+            </div>
+            <ol class="escalera" id="escalera"></ol>
+            <div id="caso-detalle" class="mt-3"></div>
+            <div id="caso-acciones" class="d-flex flex-wrap gap-2 mt-2 no-imprimir"></div>
+          </section>
+        </div>
+        <div class="col-lg-5">
+          <section class="panel h-100" aria-labelledby="t-riesgo">
+            <div class="d-flex justify-content-between align-items-center gap-2"><h2 id="t-riesgo" class="h5 mb-0"><i class="bi bi-activity"></i> Índice de riesgo</h2><span id="riesgo-nivel"></span></div>
+            <p class="small text-secondary mb-1">Suma de tres fuentes: asistencia, señales de los docentes y contexto del estudiante.</p>
+            <div id="riesgo-motivos"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel mb-3" aria-labelledby="t-faltas">
+        <h2 id="t-faltas" class="h5"><i class="bi bi-calendar-x"></i> Días evaluados</h2>
+        <p class="small text-secondary mb-2">Cada cuadro es un día de clase. <span class="estado alerta">Falta sin excusa</span> <span class="estado aviso">Excusa pendiente</span> <span class="estado gris">Sin control (lluvia)</span></p>
+        <div id="mapa-faltas"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="t-linea">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <h2 id="t-linea" class="h5 mb-0"><i class="bi bi-clock-history"></i> Recorrido del estudiante</h2>
+          <div class="btn-group btn-group-sm no-imprimir" role="group" aria-label="Filtrar recorrido" id="filtro-linea">
+            <button class="btn btn-primary" data-f="todo">Todo</button>
+            <button class="btn btn-outline-primary" data-f="seguimiento">Seguimientos</button>
+            <button class="btn btn-outline-primary" data-f="escalera">Ruta</button>
+            <button class="btn btn-outline-primary" data-f="asistencia">Portería y excusas</button>
+          </div>
+        </div>
+        <ol class="linea-tiempo" id="linea"></ol>
+      </section>
+    </div>
+
+    <!-- Registrar seguimiento -->
+    <div class="modal fade" id="modal-seguimiento" tabindex="-1" aria-labelledby="t-mseg" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <form class="modal-content" id="form-seguimiento" novalidate>
+          <div class="modal-header"><h2 class="modal-title h5" id="t-mseg"><i class="bi bi-journal-plus"></i> Registrar seguimiento</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="s-tipo">Tipo de seguimiento</label><select class="form-select" id="s-tipo" required></select></div>
+              <div class="col-6 col-md-3"><label class="form-label" for="s-fecha">Fecha</label><input type="date" class="form-control" id="s-fecha" required></div>
+              <div class="col-6 col-md-3"><label class="form-label" for="s-hora">Hora</label><input type="time" class="form-control" id="s-hora" required></div>
+              <div class="col-md-6" data-campo="asignatura"><label class="form-label" for="s-asignatura">Asignatura (si es de su clase)</label><select class="form-select" id="s-asignatura"></select></div>
+              <div class="col-md-6" data-campo="contacto"><label class="form-label" for="s-contacto">Con quién habló</label><select class="form-select" id="s-contacto"></select></div>
+              <div class="col-md-6" data-campo="contesto"><span class="form-label d-block">¿Contestó?</span>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="contesto" id="s-c-si" value="si" checked><label class="form-check-label" for="s-c-si">Sí</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="contesto" id="s-c-no" value="no"><label class="form-check-label" for="s-c-no">No contestó</label></div></div>
+              <div class="col-md-6" data-campo="modalidad"><label class="form-label" for="s-modalidad">Modalidad</label><select class="form-select" id="s-modalidad"><option value="presencial">Presencial</option><option value="virtual">Virtual</option><option value="telefonica">Telefónica</option></select></div>
+              <div class="col-12" data-campo="motivo"><label class="form-label" for="s-motivo">Motivo</label><input class="form-control" id="s-motivo" maxlength="200" placeholder="Por ejemplo: inasistencia continuada sin excusa"></div>
+              <div class="col-12" data-campo="cita"><div class="row g-2"><div class="col-6 col-md-4"><label class="form-label" for="s-cita-fecha">Fecha de la cita</label><input type="date" class="form-control" id="s-cita-fecha"></div>
+                <div class="col-6 col-md-3"><label class="form-label" for="s-cita-hora">Hora</label><input type="time" class="form-control" id="s-cita-hora" value="07:30"></div>
+                <div class="col-md-5"><label class="form-label" for="s-cita-lugar">Lugar</label><input class="form-control" id="s-cita-lugar" value="Coordinación, sede principal"></div></div></div>
+              <div class="col-12" data-campo="asistentes"><fieldset><legend class="form-label fs-6">Asistentes (quedan con espacio de firma en el acta)</legend>
+                <div class="row"><div class="col-md-6"><div class="small fw-semibold text-secondary">Docentes y directivos</div><div id="s-docentes"></div></div>
+                <div class="col-md-6"><div class="small fw-semibold text-secondary">Familia</div><div id="s-familia"></div>
+                  <input class="form-control form-control-sm mt-1" id="s-familia-otro" placeholder="Otro familiar: nombre y parentesco" maxlength="120">
+                  <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="s-estudiante"><label class="form-check-label" for="s-estudiante">El estudiante estuvo presente</label></div></div></div>
+              </fieldset></div>
+              <div class="col-12"><label class="form-label" for="s-desarrollo" id="l-desarrollo">Lo tratado</label><textarea class="form-control" id="s-desarrollo" rows="4" maxlength="3000" required></textarea></div>
+              <div class="col-12" data-campo="compromisos"><label class="form-label" for="s-compromisos">Compromisos y acuerdos</label><textarea class="form-control" id="s-compromisos" rows="2" maxlength="1500"></textarea></div>
+              <div class="col-12" data-campo="datos"><label class="form-label" for="s-datos">¿La familia reportó cambio de dirección, vereda o teléfono?</label>
+                <input class="form-control" id="s-datos" maxlength="300" placeholder="Déjelo vacío si no hubo cambios. Si lo hubo, secretaría lo revisa con el acudiente.">
+                <div class="form-text">La aplicación no cambia los datos de la ficha: le avisa a secretaría para que el acudiente los actualice allá.</div></div>
+              <div class="col-12" data-campo="reservado"><div class="form-check"><input class="form-check-input" type="checkbox" id="s-reservado" checked><label class="form-check-label" for="s-reservado">Reservado: solo lo ve orientación escolar</label></div></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary" type="submit"><i class="bi bi-save"></i> Guardar</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Señal de riesgo -->
+    <div class="modal fade" id="modal-senal" tabindex="-1" aria-labelledby="t-msen" aria-hidden="true">
+      <div class="modal-dialog">
+        <form class="modal-content" id="form-senal" novalidate>
+          <div class="modal-header"><h2 class="modal-title h5" id="t-msen"><i class="bi bi-flag"></i> Marcar señal de riesgo</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+          <div class="modal-body">
+            <p class="small text-secondary">La señal suma al índice de riesgo y le avisa al director de grupo. No es una sanción ni aparece al acudiente.</p>
+            <label class="form-label" for="n-tipo">Tipo de señal</label><select class="form-select mb-2" id="n-tipo"></select>
+            <label class="form-label" for="n-asignatura">Asignatura</label><select class="form-select mb-2" id="n-asignatura"></select>
+            <label class="form-label" for="n-nota">Nota breve</label><textarea class="form-control" id="n-nota" rows="3" maxlength="500" placeholder="Qué observó y desde cuándo."></textarea>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-warning" type="submit"><i class="bi bi-flag"></i> Marcar señal</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Cerrar caso / remisión / informe -->
+    <div class="modal fade" id="modal-caso" tabindex="-1" aria-labelledby="t-mcaso" aria-hidden="true">
+      <div class="modal-dialog">
+        <form class="modal-content" id="form-caso" novalidate>
+          <div class="modal-header"><h2 class="modal-title h5" id="t-mcaso"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+          <div class="modal-body" id="cuerpo-caso"></div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary" type="submit" id="btn-caso-ok">Guardar</button></div>
+        </form>
+      </div>
+    </div>
+    <input type="file" id="archivo-acta" accept=".jpg,.jpeg,.png,.pdf,image/*,application/pdf" hidden>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistencia Colyarima · Ingreso, novedades y excusas</title>
+  <meta name="description" content="Aplicación web para el control de ingreso, las novedades de portería y las excusas del Colegio Integrado Yarima.">
+  <meta name="theme-color" content="#083f6e">
+  <link rel="icon" href="img/escudo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="franja-institucional py-1">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span><i class="bi bi-mortarboard"></i> Proyecto académico · Corporación Universitaria Iberoamericana</span>
+      <span>Caso real: <a href="https://www.colyarima.edu.co" target="_blank" rel="noopener">Colegio Integrado Yarima</a></span>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-colyarima sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/escudo.png" alt="Escudo del Colegio Integrado Yarima" width="46" height="49">
+        <span><strong>Asistencia Colyarima</strong><small>Ingreso, novedades y excusas</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto me-lg-3">
+          <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyecto.html">El proyecto</a></li>
+          <li class="nav-item"><a class="nav-link" href="como-funciona.html">Cómo funciona</a></li>
+          <li class="nav-item"><a class="nav-link" href="herramientas.html">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="metodologia.html">Metodología</a></li>
+          <li class="nav-item"><a class="nav-link" href="video.html">Video</a></li>
+          <li class="nav-item"><a class="nav-link" href="equipo.html">Equipo</a></li>
+        </ul>
+        <a class="btn btn-demo" href="app/index.html"><i class="bi bi-play-circle-fill"></i> Probar la aplicación</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="contenido">
+
+    <section class="portada">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <p class="text-uppercase fw-bold small mb-2" style="letter-spacing:.08em;color:#ffd75e">Colegio Integrado Yarima · Asistencia y permanencia escolar</p>
+            <h1>Que ningún estudiante <span class="resaltado">deje de venir sin que nadie lo note</span></h1>
+            <p class="lead mt-3">Asistencia Colyarima registra el ingreso con el carnet, sigue la asistencia hora por hora y avisa a la familia el mismo día. Cuando un estudiante empieza a faltar, activa una ruta con responsables, actas y seguimiento para evitar la deserción.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-demo btn-lg" href="app/index.html"><i class="bi bi-play-circle-fill"></i> Probar la aplicación</a>
+              <a class="btn btn-outline-light btn-lg" href="video.html"><i class="bi bi-youtube"></i> Ver el video</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <img class="captura img-fluid" src="img/capturas/porteria.png" alt="Pantalla de portería con el registro de ingreso de una estudiante y los botones de novedad">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container contenido">
+      <section aria-labelledby="t-cifras" class="row g-3 text-center mb-2">
+        <h2 id="t-cifras" class="visually-hidden">El colegio en cifras</h2>
+        <div class="col-6 col-lg-3"><div class="tarjeta"><div class="cifra">750</div><p class="mb-0 mt-1">estudiantes aproximadamente, con proyección a 800</p></div></div>
+        <div class="col-6 col-lg-3"><div class="tarjeta"><div class="cifra">7</div><p class="mb-0 mt-1">sedes: la principal y seis escuelas rurales</p></div></div>
+        <div class="col-6 col-lg-3"><div class="tarjeta"><div class="cifra">7:00</div><p class="mb-0 mt-1">a. m., hora de ingreso de la jornada única</p></div></div>
+        <div class="col-6 col-lg-3"><div class="tarjeta"><div class="cifra">3</div><p class="mb-0 mt-1">días hábiles para enviar una excusa</p></div></div>
+      </section>
+
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-7">
+          <h2>Por qué hacía falta</h2>
+          <p>Hoy el personal de portería anota en un libro a quien llega sin carnet, tarde o sin el uniforme completo. Al cerrar el periodo, coordinación revisa ese libro nombre por nombre para valorar el comportamiento, y en ese momento aparecen los reclamos: <span class="marca-texto">muchas familias se enteran de las anotaciones cuando la nota ya bajó</span>.</p>
+          <p>Con las inasistencias pasa algo parecido. El acudiente casi nunca sabe el mismo día que su hijo no llegó, y la excusa en papel se pierde entre el bolso, la portería y la oficina.</p>
+          <p>Lo más delicado es la deserción. Muchos directores de grupo no dictan todas las materias y algunos ven a sus estudiantes una vez a la semana, así que <span class="marca-texto">cuando se nota que un joven dejó de venir, ya lleva semanas por fuera</span> y no hay un registro de lo que se hizo para recuperarlo.</p>
+
+          <h2>Qué cambia con la aplicación</h2>
+          <ul class="chulos">
+            <li><strong>El registro es inmediato.</strong> Portería pasa el carnet por la pistola lectora y el ingreso queda guardado con la hora exacta.</li>
+            <li><strong>La familia se entera ese mismo día.</strong> Le llega un aviso neutral y ve el detalle dentro de la aplicación, donde puede marcar "enterado" y presentar descargos.</li>
+            <li><strong>Coordinación deja de contar a mano.</strong> El panel suma las anotaciones por grupo y señala a quien tiene tres seguidas.</li>
+            <li><strong>La deserción se ve venir.</strong> Con tres faltas seguidas se avisa a la familia, y si sigue faltando el caso pasa por el director de grupo, orientación y coordinación, con actas para imprimir y firmar.</li>
+            <li><strong>Funciona aunque se caiga el internet.</strong> Los registros de portería se guardan en el equipo y se envían solos cuando vuelve la señal.</li>
+          </ul>
+        </div>
+        <div class="col-lg-5">
+          <div class="tabla-colyarima">
+            <table class="table mb-0">
+              <caption>Qué recibe cada persona</caption>
+              <thead><tr><th scope="col">Persona</th><th scope="col">Lo que ve en la aplicación</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Portería</th><td>Datos del estudiante al pasar el carnet y botones de novedad</td></tr>
+                <tr><th scope="row">Acudiente</th><td>Avisos del día, detalle de cada anotación y estado de sus excusas</td></tr>
+                <tr><th scope="row">Coordinación</th><td>Panel del día, ruta de deserción, permisos, salidas anticipadas y remisiones</td></tr>
+                <tr><th scope="row">Docente</th><td>Lista de clase, seguimientos y, si es director, el riesgo de su grupo</td></tr>
+                <tr><th scope="row">Orientación escolar</th><td>Casos que llegan a su escalón, notas reservadas e informes</td></tr>
+                <tr><th scope="row">Secretaría académica</th><td>Matrícula, docentes, horarios, calendario, carnets, reportes y bitácora</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <section class="mt-5" aria-labelledby="t-video">
+        <h2 id="t-video">Véala funcionando</h2>
+        <p>En el video el equipo explica cómo se construyó el sitio y muestra la aplicación con sus seis roles.</p>
+        <div class="marco-video" data-video-principal>
+          <video controls preload="metadata" playsinline muted poster="img/capturas/coordinacion.png" class="w-100 d-block" aria-label="Recorrido por la aplicación">
+            <source src="media/recorrido.mp4" type="video/mp4">
+            Su navegador no puede reproducir este video.
+          </video>
+        </div>
+        <p class="mt-3"><a class="btn btn-danger btn-lg" href="https://youtu.be/0XLp6ebitZs" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Ver el video en YouTube</a></p>
+      </section>
+
+      <section class="mt-5" aria-labelledby="t-probar">
+        <h2 id="t-probar">Pruébela en cuatro pasos</h2>
+        <ol class="pasos">
+          <li>Entre a <a href="app/index.html">la aplicación</a> y elija el rol <strong>Portería</strong>. Haga clic en uno de los códigos de prueba, como si pasara un carnet.</li>
+          <li>Registre una novedad, por ejemplo "Uniforme" y luego "Medias".</li>
+          <li>Cambie al rol <strong>Acudiente</strong> o <strong>Coordinación</strong> y verá el aviso y la novedad en el panel del día.</li>
+          <li>Como <strong>Coordinación</strong>, abra "Ruta de deserción" y entre al expediente de Óscar Iván: ahí está todo el seguimiento y el botón para generar la remisión.</li>
+        </ol>
+        <div class="destacado azul"><i class="bi bi-shield-check"></i> Todos los estudiantes, acudientes y docentes de la demostración son <strong>ficticios</strong>. Los datos se guardan solo en su navegador y puede reiniciarlos cuando quiera.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h2>Asistencia Colyarima</h2>
+          <p class="mb-0">Aplicación web para el control de ingreso, las novedades de portería y las excusas del Colegio Integrado Yarima, corregimiento de Yarima, San Vicente de Chucurí (Santander).</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2>Secciones</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="proyecto.html">El proyecto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="herramientas.html">Herramientas</a></li>
+            <li><a href="app/index.html">Probar la aplicación</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2>Curso</h2>
+          <p class="mb-0">Electiva I: Diseño de Aplicaciones Web I<br>Actividades 4 y 5 · Herramientas y metodología ágil<br><a href="equipo.html">Equipo de trabajo</a></p>
+        </div>
+      </div>
+      <p class="legal mb-0">Proyecto académico, no es un sitio oficial del colegio. Los estudiantes, acudientes y docentes que aparecen en la demostración son ficticios. © <span id="anio">2026</span> Liliana Reina Garzón y Jean Carlos Sandoval Rosas.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/sitio.js"></script>
+</body>
+</html>

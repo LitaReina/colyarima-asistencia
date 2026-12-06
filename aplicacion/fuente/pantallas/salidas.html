@@ -1,0 +1,35 @@
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+      <div><h1 class="h3 mb-0">Llamadas y salidas anticipadas</h1><p class="text-secondary mb-0">Estudiante enfermo, emergencia, cita médica o viaje: quién llamó, quién autorizó, con quién se fue y a qué hora.</p></div>
+      <a class="btn btn-sm btn-outline-primary" href="#" data-inicio><i class="bi bi-arrow-left"></i> Volver</a>
+    </div>
+    <div class="destacado azul small mt-0"><strong>Cómo funciona:</strong> cualquier funcionario registra la llamada. Si el acudiente viene por el estudiante, <strong>solo coordinación autoriza la salida</strong> y elige con quién se va entre el padre, la madre o el acudiente registrados. Portería verifica la cédula y marca la hora. La familia recibe el aviso al momento.</div>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <form class="panel mb-4" id="form-llamada" novalidate>
+          <h2 class="h5"><i class="bi bi-telephone-outbound"></i> Registrar llamada</h2>
+          <label class="form-label" for="ll-est">Estudiante</label><input class="form-control mb-2" id="ll-est" list="lista-est" placeholder="Escriba el nombre"><datalist id="lista-est"></datalist>
+          <label class="form-label" for="ll-acu">A quién llamó</label><select class="form-select mb-2" id="ll-acu"><option value="">Elija primero el estudiante</option></select>
+          <div class="row g-2"><div class="col-7"><label class="form-label" for="ll-motivo">Motivo</label><select class="form-select" id="ll-motivo"></select></div>
+            <div class="col-5"><span class="form-label d-block">¿Contestó?</span><div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="ll-contesto" id="ll-si" value="si" checked><label class="form-check-label" for="ll-si">Sí</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="ll-contesto" id="ll-no" value="no"><label class="form-check-label" for="ll-no">No</label></div></div></div>
+          <label class="form-label mt-2" for="ll-nota">Qué dijo o qué pasó</label><textarea class="form-control mb-2" id="ll-nota" rows="2" maxlength="1000"></textarea>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="ll-salida"><label class="form-check-label" for="ll-salida">El acudiente viene por el estudiante: pedir autorización de salida a coordinación</label></div>
+          <label class="form-label" for="ll-viene">Quién dijo que viene (opcional)</label><input class="form-control mb-3" id="ll-viene" maxlength="80">
+          <button class="btn btn-primary w-100"><i class="bi bi-save"></i> Guardar llamada</button>
+        </form>
+        <form class="panel" id="form-med" novalidate>
+          <h2 class="h5"><i class="bi bi-capsule"></i> Medicamento traído por la familia</h2>
+          <p class="small text-secondary">El colegio no suministra medicamentos: quien lo trae se lo entrega directamente al estudiante y aquí queda la constancia.</p>
+          <label class="form-label" for="me-est">Estudiante</label><input class="form-control mb-2" id="me-est" list="lista-est">
+          <label class="form-label" for="me-quien">Quién lo trajo</label><select class="form-select mb-2" id="me-quien"><option value="">Elija primero el estudiante</option></select>
+          <label class="form-label" for="me-med">Medicamento</label><input class="form-control mb-3" id="me-med" maxlength="200">
+          <button class="btn btn-outline-primary w-100"><i class="bi bi-save"></i> Registrar</button>
+        </form>
+      </div>
+      <div class="col-lg-7">
+        <section class="panel mb-4" aria-labelledby="t-sal"><div class="d-flex justify-content-between flex-wrap gap-2 align-items-center mb-2"><h2 class="h5 mb-0" id="t-sal"><i class="bi bi-box-arrow-right"></i> Salidas</h2>
+          <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ver-todas"><label class="form-check-label small" for="ver-todas">Últimos 30 días</label></div></div>
+          <div id="lista-salidas"></div></section>
+        <section class="panel mb-4" aria-labelledby="t-ll"><h2 class="h5" id="t-ll"><i class="bi bi-telephone"></i> Llamadas</h2><div id="lista-llamadas"></div></section>
+        <section class="panel" aria-labelledby="t-me"><h2 class="h5" id="t-me"><i class="bi bi-capsule"></i> Medicamentos</h2><div id="lista-med"></div></section>
+      </div>
+    </div>

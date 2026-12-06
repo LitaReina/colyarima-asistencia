@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documento para imprimir · Asistencia Colyarima</title>
+  <meta name="theme-color" content="#083f6e">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../img/escudo.png">
+  <link rel="stylesheet" href="../vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/estilos.css"><style>@media print { @page { size: portrait; margin: 1.6cm 1.8cm; } }</style>
+</head>
+<body class="demo-body">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="barra-demo py-1">
+    <div class="container d-flex flex-wrap gap-2 justify-content-between align-items-center small">
+      <span><i class="bi bi-info-circle-fill text-warning"></i> Modo demostración con datos ficticios.</span>
+      <span class="d-flex gap-3"><a href="index.html" class="link-dark fw-semibold">Cambiar de rol</a><button class="btn btn-link btn-sm p-0 link-dark" data-reiniciar-demo>Reiniciar datos</button></span>
+    </div>
+  </div>
+  <nav class="navbar barra-app">
+    <div class="container">
+      <a class="navbar-brand text-decoration-none" href="#" data-inicio><img src="../img/escudo.png" alt="" width="34" height="36"> Asistencia Colyarima</a>
+      <div class="d-flex align-items-center gap-2">
+        <span class="rol" data-rol>Documento</span>
+        <span class="small d-none d-md-inline" data-usuario></span>
+        <button class="btn btn-sm btn-outline-light" data-salir><i class="bi bi-box-arrow-right"></i> Salir</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4" id="contenido">
+    <div class="d-flex flex-wrap gap-2 justify-content-center no-imprimir">
+      <button class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer"></i> Imprimir o guardar en PDF</button>
+      <button class="btn btn-outline-secondary" onclick="window.close()"><i class="bi bi-x-lg"></i> Cerrar</button>
+    </div>
+    <p class="text-center small text-secondary mt-2 no-imprimir">Imprima el documento, recoja las firmas en la reunión y luego suba la foto o el escaneo al expediente con "Subir acta firmada".</p>
+    <article class="hoja" id="hoja"><p class="text-secondary">Cargando documento…</p></article>
+
+  </main>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/datos-demo.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/demo/base.js"></script>
+  <script src="js/demo/sesion.js"></script>
+  <script src="js/demo/porteria.js"></script>
+  <script src="js/demo/coordinacion.js"></script>
+  <script src="js/demo/reportes.js"></script>
+  <script src="js/demo/secretaria.js"></script>
+  <script src="js/demo/acudiente.js"></script>
+  <script src="js/demo/docente.js"></script>
+  <script src="js/demo/ruta.js"></script>
+  <script src="js/demo/calendario.js"></script>
+  <script src="js/demo/academico.js"></script>
+  <script src="js/demo/novedades.js"></script>
+  <script src="js/demo/vigilancia.js"></script>
+  <script src="js/demo/salidas.js"></script>
+  <script src="js/demo/carnets.js"></script>
+  <script src="js/demo/activacion.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/documento.js"></script>
+</body>
+</html>

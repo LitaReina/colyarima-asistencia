@@ -1,0 +1,398 @@
+{
+  "repo": "LitaReina/colyarima-asistencia",
+  "metodologia": "Scrumban",
+  "wip": {
+    "En curso": 2,
+    "En pruebas": 2
+  },
+  "columnas": [
+    "Pendiente",
+    "Listo para empezar",
+    "En curso",
+    "En pruebas",
+    "Hecho"
+  ],
+  "sprints": [
+    {
+      "n": 1,
+      "nombre": "Sprint 1: análisis y prototipo",
+      "inicio": "2026-11-02",
+      "fin": "2026-11-15",
+      "meta": "Entender el problema del libro de portería y validar las pantallas con un prototipo tipo wireframe.",
+      "entrega": "Prototipo tipo wireframe publicado en GitHub Pages (Actividad 2)."
+    },
+    {
+      "n": 2,
+      "nombre": "Sprint 2: aplicación de demostración",
+      "inicio": "2026-11-16",
+      "fin": "2026-11-29",
+      "meta": "Programar los módulos principales con datos ficticios y publicar el sitio en Netlify.",
+      "entrega": "Sitio y aplicación de demostración en Netlify, con video en YouTube (Actividad 4)."
+    },
+    {
+      "n": 3,
+      "nombre": "Sprint 3: accesibilidad, activación y metodología",
+      "inicio": "2026-11-30",
+      "fin": "2026-12-12",
+      "meta": "Hacer la aplicación accesible, permitir que el acudiente active su cuenta solo y mostrar cómo se organiza el trabajo.",
+      "entrega": "Sitio con mejoras, tablero Kanban en GitHub y documento de la metodología (Actividad 5)."
+    },
+    {
+      "n": 4,
+      "nombre": "Sprint 4: paso al servidor del colegio",
+      "inicio": "2027-01-12",
+      "fin": "2027-01-29",
+      "meta": "Llevar a PHP y MySQL los módulos que hoy solo están en la demostración.",
+      "entrega": "Primera versión instalada en el hosting del colegio."
+    }
+  ],
+  "historias": [
+    {
+      "id": "HU-01",
+      "rol": "personal de portería",
+      "quiero": "registrar el ingreso pasando el carnet por el lector",
+      "para": "que la hora de llegada quede guardada sin escribir en el libro",
+      "criterios": [
+        "Al leer el código de barras aparece la foto y el nombre del estudiante.",
+        "Si llega después de la hora límite de su grupo, queda marcado como llegada tarde.",
+        "Sin internet, el registro se guarda y se envía cuando vuelve la señal."
+      ],
+      "prioridad": "Alta",
+      "puntos": 5,
+      "sprint": 2,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-02",
+      "rol": "personal de portería",
+      "quiero": "anotar las novedades de la entrada (sin carnet, uniforme incompleto)",
+      "para": "que coordinación no tenga que contar el libro a mano",
+      "criterios": [
+        "Cada novedad queda con fecha, hora y quién la registró.",
+        "Si el estudiante tiene permiso de coordinación, el botón aparece desactivado."
+      ],
+      "prioridad": "Alta",
+      "puntos": 3,
+      "sprint": 2,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-03",
+      "rol": "acudiente",
+      "quiero": "recibir un aviso el mismo día en que mi hijo falta o tiene una novedad",
+      "para": "enterarme a tiempo y no cuando la nota ya bajó",
+      "criterios": [
+        "Los avisos urgentes llegan de inmediato y los demás en un resumen diario.",
+        "El aviso no dice datos sensibles; el detalle se ve dentro de la aplicación.",
+        "Puedo marcar \"enterado\"."
+      ],
+      "prioridad": "Alta",
+      "puntos": 5,
+      "sprint": 2,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-04",
+      "rol": "acudiente",
+      "quiero": "enviar la excusa con su soporte desde el celular",
+      "para": "no tener que llevar el papel al colegio",
+      "criterios": [
+        "El plazo es de tres días hábiles.",
+        "El segundo día hábil llega un recordatorio.",
+        "Coordinación aprueba o rechaza y yo veo la decisión."
+      ],
+      "prioridad": "Alta",
+      "puntos": 5,
+      "sprint": 2,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-05",
+      "rol": "coordinador",
+      "quiero": "ver en un panel las novedades y ausencias del día por grupo",
+      "para": "decidir rápido y valorar el comportamiento con datos",
+      "criterios": [
+        "El panel muestra cifras por grupo y sede.",
+        "Puedo aprobar o anular una novedad dejando el motivo."
+      ],
+      "prioridad": "Alta",
+      "puntos": 5,
+      "sprint": 2,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-06",
+      "rol": "coordinador",
+      "quiero": "que la aplicación active una ruta de prevención cuando un estudiante acumula faltas",
+      "para": "actuar antes de que deserte",
+      "criterios": [
+        "Con 3 faltas seguidas se avisa al acudiente; con 5 pasa al director de grupo; con 10 a orientación; con 15 a coordinación.",
+        "Cada paso deja un acta imprimible con espacio para firmas.",
+        "El expediente muestra toda la historia del caso."
+      ],
+      "prioridad": "Alta",
+      "puntos": 8,
+      "sprint": 2,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-07",
+      "rol": "docente",
+      "quiero": "tomar la lista de mi clase y registrar seguimientos",
+      "para": "que la asistencia por materia alimente la ruta de deserción",
+      "criterios": [
+        "Veo solo mis grupos y la clase que me toca según el horario.",
+        "Puedo registrar llamada, citación, reunión o llamado de atención."
+      ],
+      "prioridad": "Media",
+      "puntos": 5,
+      "sprint": 2,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-08",
+      "rol": "docente orientadora",
+      "quiero": "llevar notas reservadas de cada caso",
+      "para": "proteger la información del estudiante",
+      "criterios": [
+        "Las notas reservadas solo las ve orientación.",
+        "Coordinación recibe un informe cuando lo pide."
+      ],
+      "prioridad": "Media",
+      "puntos": 3,
+      "sprint": 2,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-09",
+      "rol": "secretaria académica",
+      "quiero": "cargar los estudiantes desde Excel y promoverlos de año",
+      "para": "no digitar uno por uno",
+      "criterios": [
+        "Puedo marcar quién repite o no continúa antes de iniciar el año.",
+        "La carga reorganiza grupos y sedes."
+      ],
+      "prioridad": "Alta",
+      "puntos": 8,
+      "sprint": 2,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-10",
+      "rol": "secretaria académica",
+      "quiero": "diseñar y generar los carnets con mi propio fondo",
+      "para": "imprimirlos sin contratar otra plataforma",
+      "criterios": [
+        "Los campos se arrastran sobre el fondo, vertical u horizontal.",
+        "Se descarga un ZIP con una imagen CR80 a 300 ppp por estudiante.",
+        "El código de barras es el usuario de Integra."
+      ],
+      "prioridad": "Media",
+      "puntos": 8,
+      "sprint": 2,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-11",
+      "rol": "coordinador",
+      "quiero": "autorizar las salidas anticipadas y escoger quién recoge al estudiante",
+      "para": "que solo salga con un acudiente registrado",
+      "criterios": [
+        "Solo coordinación autoriza.",
+        "Portería verifica la cédula de quien retira y marca la hora."
+      ],
+      "prioridad": "Alta",
+      "puntos": 5,
+      "sprint": 2,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-12",
+      "rol": "acudiente",
+      "quiero": "activar mi cuenta con mi cédula y los datos de mi hijo",
+      "para": "no tener que ir al colegio a pedir una contraseña",
+      "criterios": [
+        "Pide cédula del acudiente, documento y fecha de nacimiento del estudiante.",
+        "El error no dice cuál dato falló.",
+        "Después de 5 intentos fallidos se bloquea 15 minutos.",
+        "Una cuenta ya activa no se puede volver a activar."
+      ],
+      "prioridad": "Alta",
+      "puntos": 5,
+      "sprint": 3,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-13",
+      "rol": "usuario con baja visión o que navega con el teclado",
+      "quiero": "que los textos tengan buen contraste y el foco se vea",
+      "para": "poder usar la aplicación sin ayuda",
+      "criterios": [
+        "Cero fallas de contraste en la revisión automática con axe-core (WCAG 2.1 AA).",
+        "Todas las acciones se pueden hacer con el teclado y el foco es visible.",
+        "Se respeta la opción del sistema de reducir el movimiento."
+      ],
+      "prioridad": "Alta",
+      "puntos": 3,
+      "sprint": 3,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-14",
+      "rol": "docente evaluadora",
+      "quiero": "ver en el sitio cómo se organizó el proyecto",
+      "para": "revisar las historias, el tablero y las pruebas",
+      "criterios": [
+        "Hay una página de metodología en el menú.",
+        "El tablero se lee de GitHub en vivo y muestra los límites de trabajo en curso."
+      ],
+      "prioridad": "Media",
+      "puntos": 3,
+      "sprint": 3,
+      "estado": "Hecho"
+    },
+    {
+      "id": "HU-15",
+      "rol": "secretaria académica",
+      "quiero": "que la carga masiva del servidor guarde la fecha de nacimiento",
+      "para": "que la activación del acudiente funcione con los datos reales",
+      "criterios": [
+        "La columna de fecha de nacimiento del Consolidado se importa.",
+        "Las fechas mal escritas se reportan sin detener la carga."
+      ],
+      "prioridad": "Alta",
+      "puntos": 3,
+      "sprint": 4,
+      "estado": "Pendiente"
+    },
+    {
+      "id": "HU-16",
+      "rol": "coordinador",
+      "quiero": "tener la ruta de deserción, las salidas y los carnets en el servidor del colegio",
+      "para": "usarlos con datos reales y no solo en la demostración",
+      "criterios": [
+        "Cada módulo tiene su migración numerada.",
+        "Las pruebas de la demostración pasan también contra el servidor."
+      ],
+      "prioridad": "Alta",
+      "puntos": 13,
+      "sprint": 4,
+      "estado": "Pendiente"
+    },
+    {
+      "id": "HU-17",
+      "rol": "acudiente",
+      "quiero": "recibir los avisos urgentes por mensaje de texto o WhatsApp",
+      "para": "enterarme aunque no abra la aplicación",
+      "criterios": [
+        "Solo los avisos urgentes salen por mensaje.",
+        "El mensaje no lleva el motivo de la anotación."
+      ],
+      "prioridad": "Baja",
+      "puntos": 8,
+      "sprint": null,
+      "estado": "Pendiente"
+    }
+  ],
+  "errores": [
+    {
+      "id": "E-01",
+      "titulo": "El conteo de faltas seguidas quedaba corrido un día",
+      "detalle": "El día de lluvia sin control de ingreso no se contaba como clase y las faltas de prueba quedaban un día por debajo del escalón esperado.",
+      "solucion": "Se ajustó el cálculo para saltar el día sin control y se corrigieron los datos de prueba.",
+      "sprint": 2,
+      "severidad": "Alta",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "E-02",
+      "titulo": "La tabla del oficio de remisión salía con una columna muy angosta",
+      "detalle": "Al imprimir el oficio, la columna de datos se partía en varias líneas.",
+      "solucion": "Se limitó el ancho de la columna de títulos al 30 %.",
+      "sprint": 2,
+      "severidad": "Baja",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "E-03",
+      "titulo": "Eventos repetidos en la línea de tiempo del expediente",
+      "detalle": "Cada seguimiento aparecía dos veces: como seguimiento y como evento de la ruta.",
+      "solucion": "Se filtraron los eventos de tipo seguimiento en la línea de la ruta.",
+      "sprint": 2,
+      "severidad": "Media",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "E-04",
+      "titulo": "El campo \"contacto\" se enviaba también en las reuniones",
+      "detalle": "El formulario de seguimiento mandaba el contacto aunque el campo estuviera oculto.",
+      "solucion": "Solo se envía cuando el campo está visible (llamada).",
+      "sprint": 2,
+      "severidad": "Baja",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "E-05",
+      "titulo": "La firma del acta decía \"Coordinación de convivencia\"",
+      "detalle": "El acta debía llevar el nombre del coordinador, no el nombre del cargo.",
+      "solucion": "La firma toma el nombre del coordinador de los datos de la institución.",
+      "sprint": 2,
+      "severidad": "Media",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "E-06",
+      "titulo": "Al separar el código en módulos se perdieron datos de secretaría",
+      "detalle": "La prueba automática de secretaría falló después de mover las acciones a sus módulos: faltaba copiar los datos de matrícula.",
+      "solucion": "Se corrigió la copia de datos en los módulos y la prueba volvió a pasar.",
+      "sprint": 2,
+      "severidad": "Alta",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "E-07",
+      "titulo": "El generador de páginas se detenía si faltaba una pantalla",
+      "detalle": "Al registrar una pantalla nueva antes de crear su archivo, el generador fallaba.",
+      "solucion": "El generador salta las pantallas que aún no existen.",
+      "sprint": 2,
+      "severidad": "Baja",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "E-08",
+      "titulo": "63 textos con contraste insuficiente (WCAG 2.1 AA)",
+      "detalle": "La revisión con axe-core encontró 63 elementos por debajo de 4,5:1 en 15 de las 21 páginas: textos grises sobre el fondo, pestañas inactivas, botones grises y la etiqueta ámbar.",
+      "solucion": "Se oscurecieron los colores de texto secundario, pestañas, botones y la etiqueta ámbar. La nueva revisión dio cero fallas.",
+      "sprint": 3,
+      "severidad": "Alta",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "E-09",
+      "titulo": "El servidor permitía volver a activar una cuenta ya activa",
+      "detalle": "Con la cédula del acudiente y el documento del hijo, cualquiera podía cambiar la contraseña de una cuenta que ya estaba en uso.",
+      "solucion": "Una cuenta activa ya no se puede activar otra vez; la contraseña olvidada se restablece en secretaría.",
+      "sprint": 3,
+      "severidad": "Crítica",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "E-10",
+      "titulo": "La activación no tenía límite de intentos",
+      "detalle": "Se podían probar documentos sin límite hasta acertar.",
+      "solucion": "Cinco intentos fallidos con la misma cédula bloquean la activación por 15 minutos, y se pide también la fecha de nacimiento.",
+      "sprint": 3,
+      "severidad": "Alta",
+      "estado": "Cerrado"
+    },
+    {
+      "id": "E-11",
+      "titulo": "El servidor no guarda la fecha de nacimiento del estudiante",
+      "detalle": "La activación nueva la necesita, pero el guardado de estudiantes del servidor no la recibe.",
+      "solucion": "",
+      "sprint": 4,
+      "severidad": "Alta",
+      "estado": "Abierto"
+    }
+  ]
+}

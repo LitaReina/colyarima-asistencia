@@ -1,0 +1,24 @@
+%%{init: {'theme':'base','flowchart':{'nodeSpacing':28,'rankSpacing':60,'curve':'basis'},'themeVariables':{'fontFamily':'Arial','fontSize':'20px','primaryTextColor':'#1d2430','lineColor':'#4d5866','edgeLabelBackground':'#ffffff'}}}%%
+flowchart LR
+  P["<b>Pantallas</b><br>un archivo por pantalla<br><i>HTML5 + Bootstrap</i>"]
+  A["<b>Núcleo</b><br>almacen.js<br>Almacen.llamar()"]
+  O["<b>Módulos de la demostración</b><br>una oficina por archivo:<br>portería · docente · acudiente<br>ruta de deserción · reportes<br>calendario · académico<br>novedades · vigilancia<br>salidas · carnets"]
+  N["<b>Navegador</b><br>datos ficticios"]
+  S["<b>API en PHP</b><br>enrutador y un<br>módulo por oficina"]
+  M[("<b>MySQL</b><br>migraciones<br>numeradas")]
+  C["<b>Cola sin<br>conexión</b>"]
+  P --> A
+  A -- "modo demo" --> O
+  O --> N
+  A -- "modo servidor" --> S
+  A -. "sin internet" .-> C
+  C -. "vuelve la señal" .-> S
+  S --> M
+  classDef azul fill:#e6f0fa,stroke:#0b5fa5,stroke-width:2px
+  classDef sol fill:#fff6d6,stroke:#c99700,stroke-width:2px
+  classDef verde fill:#e3f3ea,stroke:#23784a,stroke-width:2px
+  classDef rojo fill:#fbe7e5,stroke:#b8352a,stroke-width:2px
+  class P,A azul
+  class O,N sol
+  class S,M verde
+  class C rojo

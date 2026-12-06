@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar · Asistencia Colyarima</title>
+  <meta name="description" content="Ingreso a la aplicación de asistencia y convivencia del Colegio Integrado Yarima.">
+  <meta name="theme-color" content="#083f6e">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../img/escudo.png">
+  <link rel="stylesheet" href="../vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="demo-body">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="barra-demo py-2">
+    <div class="container d-flex flex-wrap gap-2 justify-content-between align-items-center">
+      <span><i class="bi bi-info-circle-fill text-warning"></i> <strong>Modo demostración:</strong> los datos son ficticios y se guardan solo en este navegador.</span>
+      <span class="d-flex gap-2"><a class="btn btn-sm btn-outline-dark" href="../index.html"><i class="bi bi-arrow-left"></i> Volver al sitio</a>
+      <button class="btn btn-sm btn-dark" data-reiniciar-demo><i class="bi bi-arrow-counterclockwise"></i> Reiniciar datos</button></span>
+    </div>
+  </div>
+
+  <main class="container py-4 py-md-5" id="contenido">
+    <div class="text-center mb-4">
+      <img src="../img/escudo.png" alt="Escudo del Colegio Integrado Yarima" width="84" height="89">
+      <h1 class="h2 mt-3 mb-1">Asistencia Colyarima</h1>
+      <p class="text-secondary mb-0">Colegio Integrado Yarima · San Vicente de Chucurí, Santander</p>
+    </div>
+
+    <!-- Modo demostración: se elige el rol -->
+    <section id="elegir-rol" class="mx-auto" style="max-width: 1180px" aria-labelledby="t-roles">
+      <h2 id="t-roles" class="h5 text-center fw-normal text-secondary mb-4">Elija con qué rol quiere entrar. Lo que registre un rol lo ven los demás.</h2>
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-4"><a href="#" class="rol-card" data-usuario-demo="porteria.a" data-destino="porteria.html">
+          <div class="tarjeta text-center"><div class="icono azul mx-auto"><i class="bi bi-upc-scan"></i></div><h3>Portería</h3>
+          <p class="small text-secondary mb-0">Registra el ingreso con el carnet y las novedades de la entrada.</p></div></a></div>
+        <div class="col-sm-6 col-lg-4"><a href="#" class="rol-card" data-usuario-demo="acudiente12" data-destino="acudiente.html">
+          <div class="tarjeta text-center"><div class="icono sol mx-auto"><i class="bi bi-phone"></i></div><h3>Acudiente</h3>
+          <p class="small text-secondary mb-0">Recibe los avisos, marca "enterado" y envía las excusas.</p></div></a></div>
+        <div class="col-sm-6 col-lg-4"><a href="#" class="rol-card" data-usuario-demo="coordinacion" data-destino="coordinacion.html">
+          <div class="tarjeta text-center"><div class="icono ladrillo mx-auto"><i class="bi bi-clipboard-data"></i></div><h3>Coordinación</h3>
+          <p class="small text-secondary mb-0">Ve el panel del día, revisa excusas y lleva la ruta de deserción hasta la remisión.</p></div></a></div>
+        <div class="col-sm-6 col-lg-4"><a href="#" class="rol-card" data-usuario-demo="doc.mora" data-destino="docente.html">
+          <div class="tarjeta text-center"><div class="icono verde mx-auto"><i class="bi bi-person-video3"></i></div><h3>Docente</h3>
+          <p class="small text-secondary mb-0">Toma la lista, registra seguimientos y, como directora de 8°2, ve el riesgo de su grupo.</p></div></a></div>
+        <div class="col-sm-6 col-lg-4"><a href="#" class="rol-card" data-usuario-demo="secretaria" data-destino="secretaria.html">
+          <div class="tarjeta text-center"><div class="icono azul mx-auto"><i class="bi bi-person-gear"></i></div><h3>Secretaría académica</h3>
+          <p class="small text-secondary mb-0">Crea y edita estudiantes, hace la carga masiva y ve todos los módulos.</p></div></a></div>
+        <div class="col-sm-6 col-lg-4"><a href="#" class="rol-card" data-usuario-demo="orientacion" data-destino="seguimiento.html">
+          <div class="tarjeta text-center"><div class="icono verde mx-auto"><i class="bi bi-heart-pulse"></i></div><h3>Orientación escolar</h3>
+          <p class="small text-secondary mb-0">Atiende los casos que llegan al escalón 3, con notas reservadas e informes a coordinación.</p></div></a></div>
+      </div>
+      <p class="text-center small text-secondary mt-4 mb-0">Sugerencia: registre un ingreso en portería y luego entre como coordinación o acudiente para ver el cambio.</p>
+    </section>
+
+    <!-- Modo servidor: usuario y contraseña -->
+    <section id="form-login" class="mx-auto panel" style="max-width: 420px" hidden aria-labelledby="t-login">
+      <h2 id="t-login" class="h5">Iniciar sesión</h2>
+      <p class="small text-secondary">Los acudientes entran con su cédula. Si es la primera vez, use "Activar mi cuenta".</p>
+      <form id="login" novalidate>
+        <div class="mb-3"><label class="form-label" for="usuario">Usuario</label>
+          <input class="form-control" id="usuario" name="usuario" autocomplete="username" required></div>
+        <div class="mb-3"><label class="form-label" for="clave">Contraseña</label>
+          <input class="form-control" id="clave" name="clave" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-box-arrow-in-right"></i> Ingresar</button>
+      </form>
+    </section>
+    <!-- Activación de la cuenta del acudiente (la primera vez) -->
+    <section id="activar" class="mx-auto panel mt-4" style="max-width: 560px" aria-labelledby="t-activar">
+      <h2 id="t-activar" class="h5"><i class="bi bi-person-check" aria-hidden="true"></i> ¿Es acudiente y entra por primera vez?</h2>
+      <p class="small text-secondary">Active su cuenta con los datos de la matrícula. No tiene que ir al colegio.</p>
+      <button class="btn btn-outline-primary" type="button" id="btn-activar" aria-expanded="false" aria-controls="form-activar">Activar mi cuenta</button>
+      <form id="form-activar" class="mt-3" novalidate hidden>
+        <div class="mb-3"><label class="form-label" for="act-cedula">Su número de cédula</label>
+          <input class="form-control" id="act-cedula" inputmode="numeric" autocomplete="off" required aria-describedby="ayuda-act"></div>
+        <div class="mb-3"><label class="form-label" for="act-doc">Documento de identidad de su hijo o hija</label>
+          <input class="form-control" id="act-doc" inputmode="numeric" autocomplete="off" required></div>
+        <div class="mb-3"><label class="form-label" for="act-nac">Fecha de nacimiento de su hijo o hija</label>
+          <input class="form-control" id="act-nac" type="date" required></div>
+        <div class="mb-3"><label class="form-label" for="act-clave">Cree una contraseña</label>
+          <input class="form-control" id="act-clave" type="password" autocomplete="new-password" minlength="8" required aria-describedby="ayuda-clave">
+          <div id="ayuda-clave" class="form-text">Mínimo 8 caracteres, con letras y números.</div></div>
+        <div class="mb-3"><label class="form-label" for="act-conf">Escriba de nuevo la contraseña</label>
+          <input class="form-control" id="act-conf" type="password" autocomplete="new-password" required></div>
+        <div id="act-msg" role="alert" class="small mb-2"></div>
+        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-shield-check" aria-hidden="true"></i> Activar cuenta</button>
+        <p id="ayuda-act" class="small text-secondary mt-3 mb-0">Para probar en la demostración: cédula 190904006, documento 1097007919 y fecha 27/08/2014. Si alguien ya la activó en este equipo, use "Reiniciar datos" arriba para volver a probar.</p>
+      </form>
+    </section>
+  </main>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/datos-demo.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/demo/base.js"></script>
+  <script src="js/demo/sesion.js"></script>
+  <script src="js/demo/porteria.js"></script>
+  <script src="js/demo/coordinacion.js"></script>
+  <script src="js/demo/reportes.js"></script>
+  <script src="js/demo/secretaria.js"></script>
+  <script src="js/demo/acudiente.js"></script>
+  <script src="js/demo/docente.js"></script>
+  <script src="js/demo/ruta.js"></script>
+  <script src="js/demo/calendario.js"></script>
+  <script src="js/demo/academico.js"></script>
+  <script src="js/demo/novedades.js"></script>
+  <script src="js/demo/vigilancia.js"></script>
+  <script src="js/demo/salidas.js"></script>
+  <script src="js/demo/carnets.js"></script>
+  <script src="js/demo/activacion.js"></script>
+  <script src="js/comun.js"></script>
+  <script>
+    const DESTINOS = { porteria: 'porteria.html', acudiente: 'acudiente.html', coordinacion: 'coordinacion.html', secretaria: 'secretaria.html', docente: 'docente.html' };
+    if (Almacen.modo === 'servidor') {
+      document.getElementById('elegir-rol').hidden = true;
+      document.getElementById('form-login').hidden = false;
+      document.getElementById('login').addEventListener('submit', async ev => {
+        ev.preventDefault();
+        const f = ev.target;
+        if (!f.usuario.value.trim() || !f.clave.value) { App.aviso('Escriba el usuario y la contraseña.', 'aviso'); return; }
+        try {
+          const r = await Almacen.llamar('login', { usuario: f.usuario.value.trim(), clave: f.clave.value });
+          location.href = DESTINOS[r.usuario.rol];
+        } catch (e) { App.errorAmigable(e); }
+      });
+    }
+    document.querySelectorAll('[data-usuario-demo]').forEach(a => a.addEventListener('click', async ev => {
+      ev.preventDefault();
+      await Almacen.llamar('login', { usuario: a.dataset.usuarioDemo });
+      location.href = a.dataset.destino;
+    }));
+    // Activación de la cuenta del acudiente
+    const fa = document.getElementById('form-activar'), ba = document.getElementById('btn-activar'), msg = document.getElementById('act-msg');
+    ba.addEventListener('click', () => { fa.hidden = !fa.hidden; ba.setAttribute('aria-expanded', String(!fa.hidden)); if (!fa.hidden) document.getElementById('act-cedula').focus(); });
+    fa.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      msg.className = 'small mb-2'; msg.textContent = '';
+      const v = id => document.getElementById(id).value.trim();
+      try {
+        const r = await Almacen.llamar(Almacen.modo === 'servidor' ? 'activar' : 'activar_acudiente', { tipo: 'acudiente', cedula: v('act-cedula'), documento_estudiante: v('act-doc'), fecha_nacimiento: v('act-nac'), clave: document.getElementById('act-clave').value, confirmacion: document.getElementById('act-conf').value });
+        if (!r.ok) { msg.className = 'small mb-2 text-danger fw-semibold'; msg.textContent = r.mensaje; return; }
+        msg.className = 'small mb-2 text-success fw-semibold';
+        msg.textContent = `Listo, ${r.nombre || ''}: su cuenta quedó activada. Lo llevamos a su página.`;
+        if (Almacen.modo !== 'servidor') { await Almacen.llamar('login', { usuario: r.usuario }); setTimeout(() => { location.href = 'acudiente.html'; }, 1200); }
+      } catch (e) { msg.className = 'small mb-2 text-danger fw-semibold'; msg.textContent = e.message || 'No se pudo activar la cuenta.'; }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docente · Asistencia Colyarima</title>
+  <meta name="theme-color" content="#083f6e">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../img/escudo.png">
+  <link rel="stylesheet" href="../vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="demo-body">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="barra-demo py-1">
+    <div class="container d-flex flex-wrap gap-2 justify-content-between align-items-center small">
+      <span><i class="bi bi-info-circle-fill text-warning"></i> Modo demostración con datos ficticios.</span>
+      <a href="index.html" class="link-dark fw-semibold">Cambiar de rol</a>
+    </div>
+  </div>
+  <nav class="navbar barra-app">
+    <div class="container">
+      <span class="navbar-brand"><img src="../img/escudo.png" alt="" width="34" height="36"> Asistencia Colyarima</span>
+      <div class="d-flex align-items-center gap-2">
+        <span class="rol" data-rol>Docente</span>
+        <span class="small d-none d-md-inline" data-usuario></span>
+        <button class="btn btn-sm btn-outline-light" data-salir><i class="bi bi-box-arrow-right"></i> Salir</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4" id="contenido" style="max-width: 1100px">
+    <h1 class="h3 mb-0">Lista de clase</h1>
+    <p class="text-secondary" id="fecha-hoy"></p>
+
+    <ul class="nav nav-pills mb-3 flex-wrap" role="tablist" id="pestanas-docente">
+      <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#p-clases" type="button" role="tab" aria-controls="p-clases" aria-selected="true"><i class="bi bi-list-check"></i> Mis clases</button></li>
+      <li class="nav-item" role="presentation" data-solo-docente><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-seguimientos" type="button" role="tab" aria-controls="p-seguimientos" aria-selected="false"><i class="bi bi-journal-text"></i> Seguimientos <span class="badge text-bg-danger" id="b-seguimientos" hidden></span></button></li>
+      <li class="nav-item" role="presentation" id="tab-direccion" hidden><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-direccion" type="button" role="tab" aria-controls="p-direccion" aria-selected="false"><i class="bi bi-people"></i> Dirección de grupo <span class="badge text-bg-danger" id="b-direccion" hidden></span></button></li>
+    </ul>
+
+    <div class="tab-content">
+    <div class="tab-pane fade show active" id="p-clases" role="tabpanel" aria-label="Mis clases">
+    <div id="clases-hoy"></div>
+    
+    <section class="panel mb-3" aria-labelledby="t-grupo">
+      <h2 id="t-grupo" class="visually-hidden">Grupo y asignatura</h2>
+      <label class="form-label fw-semibold" for="grupo">Grupo y asignatura</label>
+      <select class="form-select" id="grupo"></select>
+    </section>
+
+    <section class="panel" aria-labelledby="t-lista">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <h2 id="t-lista" class="mb-0">Estudiantes</h2>
+        <div class="d-flex gap-2 small flex-wrap">
+          <span class="estado ok"><i class="bi bi-door-open"></i> Ingresó por portería</span>
+          <span class="estado info"><i class="bi bi-file-earmark-check"></i> Excusa aprobada</span>
+          <span class="estado gris">Sin registro</span>
+        </div>
+      </div>
+      <div id="aviso-lluvia"></div>
+      <p class="small text-secondary">Por defecto, quien ingresó por portería aparece presente. Desmarque a quien no esté en el salón.</p>
+      <div class="table-responsive tabla-colyarima">
+        <table class="table align-middle mb-0">
+          <thead><tr><th scope="col">Estudiante</th><th scope="col">Portería</th><th scope="col" class="text-center">Presente</th></tr></thead>
+          <tbody id="tabla-lista"></tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+        <span class="small" id="resumen"></span>
+        <button class="btn btn-primary" id="btn-guardar"><i class="bi bi-save"></i> Guardar lista</button>
+      </div>
+    </section>
+    </div>
+
+    <div class="tab-pane fade" id="p-seguimientos" role="tabpanel" aria-label="Seguimientos">
+      <section class="panel mb-3" aria-labelledby="t-nuevo-seg">
+        <h2 id="t-nuevo-seg" class="h5">Registrar un seguimiento o una señal de riesgo</h2>
+        <p class="small text-secondary">Llamadas, citaciones, reuniones con la familia, llamados de atención o señales de su clase. Todo queda en el expediente del estudiante y el director de grupo se entera.</p>
+        <div class="row g-2 align-items-end">
+          <div class="col-md-7"><label class="form-label" for="sel-estudiante">Estudiante</label><select class="form-select" id="sel-estudiante"></select></div>
+          <div class="col-md-5 d-flex gap-2"><a class="btn btn-primary flex-fill" id="btn-nuevo-seg"><i class="bi bi-journal-plus"></i> Registrar</a><a class="btn btn-outline-primary flex-fill" id="btn-ver-exp"><i class="bi bi-folder2-open"></i> Expediente</a></div>
+        </div>
+      </section>
+      <section class="panel mb-3" aria-labelledby="t-mis-seg">
+        <h2 id="t-mis-seg" class="h5">Mis seguimientos y reuniones donde participé</h2>
+        <div id="lista-mis-seg"></div>
+      </section>
+      <section class="panel" aria-labelledby="t-mis-senales">
+        <h2 id="t-mis-senales" class="h5">Señales de riesgo que marqué</h2>
+        <div id="lista-mis-senales"></div>
+      </section>
+    </div>
+
+    <div class="tab-pane fade" id="p-direccion" role="tabpanel" aria-label="Dirección de grupo">
+      <div class="row g-3 mb-3" id="dir-kpis"></div>
+      <section class="panel mb-3" aria-labelledby="t-dir-est">
+        <h2 id="t-dir-est" class="h5"><i class="bi bi-activity"></i> Asistencia y riesgo de mi grupo</h2>
+        <div class="table-responsive tabla-colyarima"><table class="table table-sm align-middle mb-0">
+          <thead><tr><th scope="col">Estudiante</th><th scope="col">Riesgo</th><th scope="col">Asistencia</th><th scope="col">Faltas sin excusa</th><th scope="col">Ruta</th></tr></thead>
+          <tbody id="dir-tabla"></tbody></table></div>
+      </section>
+      <section class="panel mb-3" aria-labelledby="t-dir-mat">
+        <h2 id="t-dir-mat" class="h5"><i class="bi bi-grid-3x3"></i> Faltas por materia en el periodo</h2>
+        <p class="small text-secondary">Cada celda muestra faltas de clase sobre clases registradas. <i class="bi bi-exclamation-triangle-fill text-danger"></i> indica clases evadidas: el estudiante entró al colegio pero no a la clase.</p>
+        <div class="table-responsive tabla-colyarima"><table class="table table-sm align-middle mb-0 planilla" id="dir-materias"></table></div>
+      </section>
+      <div class="row g-3 mb-3">
+        <div class="col-lg-6"><section class="panel h-100" aria-labelledby="t-dir-hoy"><h2 id="t-dir-hoy" class="h5"><i class="bi bi-clock"></i> Hoy, hora por hora</h2><div id="dir-hoy"></div></section></div>
+        <div class="col-lg-6"><section class="panel h-100" aria-labelledby="t-dir-seg"><h2 id="t-dir-seg" class="h5"><i class="bi bi-journal-text"></i> Seguimientos del grupo</h2><p class="small text-secondary">Incluye los que registraron otros docentes.</p><div id="dir-seg"></div></section></div>
+      </div>
+      <section class="panel mb-3" aria-labelledby="t-bitacora">
+        <h2 id="t-bitacora" class="h5"><i class="bi bi-journal-bookmark"></i> Bitácora del grupo</h2>
+        <form id="form-bitacora" class="row g-2 mb-3" novalidate>
+          <div class="col-md-4"><label class="form-label" for="b-tipo">Tipo</label><select class="form-select" id="b-tipo"></select></div>
+          <div class="col-md-8"><label class="form-label" for="b-titulo">Título</label><input class="form-control" id="b-titulo" maxlength="120" placeholder="Por ejemplo: charla sobre el uso del celular"></div>
+          <div class="col-12"><label class="form-label" for="b-texto">Lo ocurrido</label><textarea class="form-control" id="b-texto" rows="2" maxlength="2000"></textarea></div>
+          <div class="col-12"><button class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Agregar a la bitácora</button></div>
+        </form>
+        <div id="dir-bitacora"></div>
+      </section>
+      <div id="dir-extra"></div>
+    </div>
+    </div>
+  </main>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/datos-demo.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/demo/base.js"></script>
+  <script src="js/demo/sesion.js"></script>
+  <script src="js/demo/porteria.js"></script>
+  <script src="js/demo/coordinacion.js"></script>
+  <script src="js/demo/reportes.js"></script>
+  <script src="js/demo/secretaria.js"></script>
+  <script src="js/demo/acudiente.js"></script>
+  <script src="js/demo/docente.js"></script>
+  <script src="js/demo/ruta.js"></script>
+  <script src="js/demo/calendario.js"></script>
+  <script src="js/demo/academico.js"></script>
+  <script src="js/demo/novedades.js"></script>
+  <script src="js/demo/vigilancia.js"></script>
+  <script src="js/demo/salidas.js"></script>
+  <script src="js/demo/carnets.js"></script>
+  <script src="js/demo/activacion.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/docente.js"></script>
+  <script src="js/docente-operacion.js"></script>
+  <script src="js/docente-seguimiento.js"></script>
+</body>
+</html>

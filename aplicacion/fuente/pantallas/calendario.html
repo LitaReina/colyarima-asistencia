@@ -1,0 +1,46 @@
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+      <div><h1 class="h3 mb-0">Calendario y año lectivo</h1><p class="text-secondary mb-0" id="sub-cal"></p></div>
+      <a class="btn btn-sm btn-outline-primary" href="#" data-inicio><i class="bi bi-arrow-left"></i> Volver</a>
+    </div>
+    <div id="hoy-cal" class="mb-3"></div>
+    <ul class="nav nav-pills mb-3 flex-wrap" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#p-periodos" type="button" role="tab" aria-controls="p-periodos" aria-selected="true"><i class="bi bi-calendar-range"></i> Periodos</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-sinclase" type="button" role="tab" aria-controls="p-sinclase" aria-selected="false"><i class="bi bi-calendar-x"></i> Recesos y días sin clase</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-festivos" type="button" role="tab" aria-controls="p-festivos" aria-selected="false"><i class="bi bi-flag"></i> Festivos</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-bloques" type="button" role="tab" aria-controls="p-bloques" aria-selected="false"><i class="bi bi-clock"></i> Horas de clase</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-anios" type="button" role="tab" aria-controls="p-anios" aria-selected="false"><i class="bi bi-archive"></i> Años lectivos</button></li>
+    </ul>
+    <div class="tab-content">
+      <section class="tab-pane fade show active" id="p-periodos" role="tabpanel" aria-label="Periodos">
+        <p class="small text-secondary">Los tres primeros periodos tienen 10 semanas y el cuarto 8. Sin jornada única, la aplicación quita la última hora de cada nivel ese periodo.</p>
+        <div class="row g-3" id="lista-periodos"></div>
+      </section>
+      <section class="tab-pane fade" id="p-sinclase" role="tabpanel" aria-label="Recesos y días sin clase">
+        <form class="panel mb-3" id="form-sinclase" novalidate>
+          <h2 class="h6">Agregar receso o día sin clase</h2>
+          <div class="row g-2">
+            <div class="col-6 col-md-2"><label class="form-label" for="sc-desde">Desde</label><input type="date" class="form-control" id="sc-desde"></div>
+            <div class="col-6 col-md-2"><label class="form-label" for="sc-hasta">Hasta</label><input type="date" class="form-control" id="sc-hasta"></div>
+            <div class="col-6 col-md-2"><label class="form-label" for="sc-tipo">Tipo</label><select class="form-select" id="sc-tipo"><option value="sin_clase">Día sin clase</option><option value="receso">Receso</option></select></div>
+            <div class="col-6 col-md-2"><label class="form-label" for="sc-sede">Sede</label><select class="form-select" id="sc-sede"></select></div>
+            <div class="col-md-4"><label class="form-label" for="sc-motivo">Motivo</label><input class="form-control" id="sc-motivo" maxlength="120" placeholder="Por ejemplo: jornada pedagógica"></div>
+            <div class="col-12"><button class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Agregar</button></div>
+          </div>
+        </form>
+        <div class="table-responsive tabla-colyarima"><table class="table align-middle mb-0"><thead><tr><th scope="col">Fechas</th><th scope="col">Tipo</th><th scope="col">Motivo</th><th scope="col">Sede</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead><tbody id="tabla-sinclase"></tbody></table></div>
+      </section>
+      <section class="tab-pane fade" id="p-festivos" role="tabpanel" aria-label="Festivos">
+        <p class="small text-secondary">Se calculan solos cada año: fechas fijas, Ley Emiliani (se pasan al lunes) y los que dependen de la Semana Santa.</p>
+        <div class="table-responsive tabla-colyarima"><table class="table table-sm mb-0"><thead><tr><th scope="col">Fecha</th><th scope="col">Festivo</th></tr></thead><tbody id="tabla-festivos"></tbody></table></div>
+      </section>
+      <section class="tab-pane fade" id="p-bloques" role="tabpanel" aria-label="Horas de clase">
+        <p class="small text-secondary">Vienen con las horas de la inducción. Si cambia el horario del colegio, ajuste aquí las horas de cada nivel, el descanso y la salida: portería, las listas de clase y los cambios de horario usan estas horas.</p>
+        <div class="row g-3" id="lista-bloques"></div>
+      </section>
+      <section class="tab-pane fade" id="p-anios" role="tabpanel" aria-label="Años lectivos">
+        <div class="row g-3">
+          <div class="col-lg-5"><div class="panel h-100"><h2 class="h6">Historial</h2><p class="small text-secondary">Cada año queda guardado con la matrícula de cada estudiante. La información se puede consultar después.</p><div id="lista-anios"></div></div></div>
+          <div class="col-lg-7"><div class="panel h-100" id="panel-nuevo-anio"></div></div>
+        </div>
+      </section>
+    </div>

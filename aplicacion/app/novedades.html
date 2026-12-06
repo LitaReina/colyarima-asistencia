@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Permisos, horarios y comunicados · Asistencia Colyarima</title>
+  <meta name="theme-color" content="#083f6e">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../img/escudo.png">
+  <link rel="stylesheet" href="../vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="demo-body">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="barra-demo py-1">
+    <div class="container d-flex flex-wrap gap-2 justify-content-between align-items-center small">
+      <span><i class="bi bi-info-circle-fill text-warning"></i> Modo demostración con datos ficticios.</span>
+      <span class="d-flex gap-3"><a href="index.html" class="link-dark fw-semibold">Cambiar de rol</a><button class="btn btn-link btn-sm p-0 link-dark" data-reiniciar-demo>Reiniciar datos</button></span>
+    </div>
+  </div>
+  <nav class="navbar barra-app">
+    <div class="container">
+      <a class="navbar-brand text-decoration-none" href="#" data-inicio><img src="../img/escudo.png" alt="" width="34" height="36"> Asistencia Colyarima</a>
+      <div class="d-flex align-items-center gap-2">
+        <span class="rol" data-rol>Novedades</span>
+        <span class="small d-none d-md-inline" data-usuario></span>
+        <button class="btn btn-sm btn-outline-light" data-salir><i class="bi bi-box-arrow-right"></i> Salir</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4" id="contenido">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+      <div><h1 class="h3 mb-0">Permisos, horarios y comunicados</h1><p class="text-secondary mb-0">Lo que portería, docentes y familias deben saber cada día.</p></div>
+      <a class="btn btn-sm btn-outline-primary" href="#" data-inicio><i class="bi bi-arrow-left"></i> Volver</a>
+    </div>
+    <ul class="nav nav-pills mb-3 flex-wrap" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#p-permisos" type="button" role="tab" aria-controls="p-permisos" aria-selected="true"><i class="bi bi-patch-check"></i> Permisos</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-tardes" type="button" role="tab" aria-controls="p-tardes" aria-selected="false"><i class="bi bi-clock-history"></i> Justificar llegadas tarde</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-cambios" type="button" role="tab" aria-controls="p-cambios" aria-selected="false"><i class="bi bi-arrow-left-right"></i> Cambios de horario</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-comunicados" type="button" role="tab" aria-controls="p-comunicados" aria-selected="false"><i class="bi bi-megaphone"></i> Comunicados</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-turnos" type="button" role="tab" aria-controls="p-turnos" aria-selected="false"><i class="bi bi-shield-check"></i> Turnos de vigilancia</button></li>
+    </ul>
+    <div class="tab-content">
+      <section class="tab-pane fade show active" id="p-permisos" role="tabpanel" aria-label="Permisos">
+        <form class="panel mb-3" id="form-permiso" novalidate data-solo-coord>
+          <h2 class="h6">Nuevo permiso (solo coordinación)</h2>
+          <p class="small text-secondary">Portería y docentes lo ven al registrar; con permiso no se anota la novedad. El acudiente recibe el aviso.</p>
+          <div class="row g-2 align-items-end">
+            <div class="col-md-4"><label class="form-label" for="pe-est">Estudiante</label><input class="form-control" id="pe-est" list="lista-est" placeholder="Escriba el nombre"><datalist id="lista-est"></datalist></div>
+            <div class="col-md-2"><label class="form-label" for="pe-tipo">Permiso de</label><select class="form-select" id="pe-tipo"><option value="uniforme">Uniforme</option><option value="tarde">Llegada tarde</option></select></div>
+            <div class="col-6 col-md-2"><label class="form-label" for="pe-desde">Desde</label><input type="date" class="form-control" id="pe-desde"></div>
+            <div class="col-6 col-md-2"><label class="form-label" for="pe-hasta">Hasta</label><input type="date" class="form-control" id="pe-hasta"></div>
+            <div class="col-md-10"><label class="form-label" for="pe-motivo">Motivo</label><input class="form-control" id="pe-motivo" maxlength="200"></div>
+            <div class="col-md-2"><button class="btn btn-primary w-100"><i class="bi bi-plus-lg"></i> Otorgar</button></div>
+          </div>
+        </form>
+        <div class="table-responsive tabla-colyarima"><table class="table align-middle mb-0"><thead><tr><th scope="col">Estudiante</th><th scope="col">Permiso</th><th scope="col">Vigencia</th><th scope="col">Motivo</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead><tbody id="tabla-permisos"></tbody></table></div>
+      </section>
+      <section class="tab-pane fade" id="p-tardes" role="tabpanel" aria-label="Justificar llegadas tarde">
+        <p class="small text-secondary">Llegadas tarde de las últimas dos semanas. Si el acudiente presenta una excusa, coordinación o secretaría la justifica y deja de contar como falta leve.</p>
+        <div class="table-responsive tabla-colyarima"><table class="table align-middle mb-0"><thead><tr><th scope="col">Fecha</th><th scope="col">Estudiante</th><th scope="col">Estado</th><th scope="col">Excusa</th></tr></thead><tbody id="tabla-tardes"></tbody></table></div>
+      </section>
+      <section class="tab-pane fade" id="p-cambios" role="tabpanel" aria-label="Cambios de horario">
+        <form class="panel mb-3" id="form-cambio" novalidate>
+          <h2 class="h6">Un grupo entra tarde o sale temprano</h2>
+          <p class="small text-secondary">Portería no marca llegada tarde a ese grupo antes de la hora nueva, y las familias reciben el aviso al momento.</p>
+          <div class="row g-2 align-items-end">
+            <div class="col-md-2"><label class="form-label" for="ca-grupo">Grupo</label><select class="form-select" id="ca-grupo"></select></div>
+            <div class="col-md-2"><label class="form-label" for="ca-fecha">Fecha</label><input type="date" class="form-control" id="ca-fecha"></div>
+            <div class="col-md-3"><label class="form-label" for="ca-tipo">Cambio</label><select class="form-select" id="ca-tipo"><option value="entra_tarde">Entra a partir de la hora</option><option value="sale_temprano">Sale después de la hora</option></select></div>
+            <div class="col-md-1"><label class="form-label" for="ca-bloque">Hora</label><input type="number" min="1" max="7" class="form-control" id="ca-bloque" value="2"></div>
+            <div class="col-md-4"><label class="form-label" for="ca-motivo">Motivo</label><input class="form-control" id="ca-motivo" maxlength="160" placeholder="Por ejemplo: el docente tiene permiso"></div>
+            <div class="col-12"><button class="btn btn-primary btn-sm"><i class="bi bi-send"></i> Guardar y avisar a las familias</button></div>
+          </div>
+        </form>
+        <div id="lista-cambios"></div>
+      </section>
+      <section class="tab-pane fade" id="p-comunicados" role="tabpanel" aria-label="Comunicados">
+        <form class="panel mb-3" id="form-com" novalidate>
+          <h2 class="h6">Novedad del día o comunicado</h2>
+          <div class="row g-2">
+            <div class="col-md-3"><label class="form-label" for="co-tipo">Tipo</label><select class="form-select" id="co-tipo"></select></div>
+            <div class="col-md-3"><label class="form-label" for="co-alcance">Para</label><select class="form-select" id="co-alcance"><option value="todos">Todas las familias</option><option value="sede">Una sede</option><option value="grupo">Un grupo</option></select></div>
+            <div class="col-md-3" id="co-sede-c" hidden><label class="form-label" for="co-sede">Sede</label><select class="form-select" id="co-sede"></select></div>
+            <div class="col-md-3" id="co-grupo-c" hidden><label class="form-label" for="co-grupo">Grupo</label><select class="form-select" id="co-grupo"></select></div>
+            <div class="col-md-6"><label class="form-label" for="co-titulo">Título</label><input class="form-control" id="co-titulo" maxlength="80"></div>
+            <div class="col-12"><label class="form-label" for="co-texto">Mensaje</label><textarea class="form-control" id="co-texto" rows="2" maxlength="1200"></textarea></div>
+            <div class="col-12 d-flex flex-wrap gap-3 align-items-center"><div class="form-check"><input class="form-check-input" type="checkbox" id="co-urgente"><label class="form-check-label" for="co-urgente">Urgente (suena al momento; si no, va al resumen del día)</label></div>
+              <button class="btn btn-primary btn-sm ms-auto"><i class="bi bi-send"></i> Enviar</button></div>
+          </div>
+        </form>
+        <div id="lista-com"></div>
+      </section>
+      <section class="tab-pane fade" id="p-turnos" role="tabpanel" aria-label="Turnos de vigilancia">
+        <div class="d-flex flex-wrap justify-content-between gap-2 mb-2"><p class="small text-secondary mb-0" id="t-periodo"></p>
+          <button class="btn btn-sm btn-outline-primary" id="btn-generar" data-solo-coord><i class="bi bi-shuffle"></i> Repartir turnos automáticamente</button></div>
+        <p class="small text-secondary">Sedes A y B: tres docentes por semana en la A y dos en la B. En las sedes rurales registra el docente de la sede, sin turnos.</p>
+        <div class="table-responsive tabla-colyarima"><table class="table table-sm align-middle mb-0" id="tabla-turnos"></table></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/datos-demo.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/demo/base.js"></script>
+  <script src="js/demo/sesion.js"></script>
+  <script src="js/demo/porteria.js"></script>
+  <script src="js/demo/coordinacion.js"></script>
+  <script src="js/demo/reportes.js"></script>
+  <script src="js/demo/secretaria.js"></script>
+  <script src="js/demo/acudiente.js"></script>
+  <script src="js/demo/docente.js"></script>
+  <script src="js/demo/ruta.js"></script>
+  <script src="js/demo/calendario.js"></script>
+  <script src="js/demo/academico.js"></script>
+  <script src="js/demo/novedades.js"></script>
+  <script src="js/demo/vigilancia.js"></script>
+  <script src="js/demo/salidas.js"></script>
+  <script src="js/demo/carnets.js"></script>
+  <script src="js/demo/activacion.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/novedades.js"></script>
+</body>
+</html>

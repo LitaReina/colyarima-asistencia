@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portería · Asistencia Colyarima</title>
+  <meta name="theme-color" content="#083f6e">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../img/escudo.png">
+  <link rel="stylesheet" href="../vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="demo-body">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="barra-demo py-1">
+    <div class="container d-flex flex-wrap gap-2 justify-content-between align-items-center small">
+      <span><i class="bi bi-info-circle-fill text-warning"></i> Modo demostración con datos ficticios. Pruebe con los códigos de la lista de la derecha.</span>
+      <a href="index.html" class="link-dark fw-semibold">Cambiar de rol</a>
+    </div>
+  </div>
+  <nav class="navbar barra-app">
+    <div class="container">
+      <span class="navbar-brand"><img src="../img/escudo.png" alt="" width="34" height="36"> Asistencia Colyarima</span>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span id="estado-conexion" class="estado ok"><i class="bi bi-wifi"></i> En línea</span>
+        <span class="rol" data-rol>Portería</span>
+        <span class="small d-none d-md-inline" data-usuario></span>
+        <button class="btn btn-sm btn-outline-light" data-salir><i class="bi bi-box-arrow-right"></i> Salir</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4" id="contenido">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+      <div>
+        <h1 class="h3 mb-0">Registro de ingreso</h1>
+        <p class="text-secondary mb-0" id="fecha-hoy"></p>
+      </div>
+      <div class="d-flex gap-2">
+        <div class="kpi verde py-2"><span class="numero" id="k-ingresaron">0</span> <span class="etiqueta">ingresaron</span></div>
+        <div class="kpi ambar py-2"><span class="numero" id="k-faltan">0</span> <span class="etiqueta">faltan</span></div>
+      </div>
+    </div>
+
+    <div id="aviso-lluvia"></div>
+    <div id="porteria-turno" class="mb-3"></div>
+    <div id="porteria-hoy"></div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <section class="panel mb-4" aria-labelledby="t-escaner">
+          <h2 id="t-escaner"><i class="bi bi-upc-scan"></i> Carnet o nombre del estudiante</h2>
+          <form id="form-ingreso" autocomplete="off">
+            <label class="visually-hidden" for="buscar">Código del carnet o nombre</label>
+            <div class="input-group">
+              <input class="form-control escaner" id="buscar" list="lista-estudiantes" placeholder="Escanee el carnet o escriba el nombre" autofocus>
+              <button class="btn btn-primary px-4" type="submit"><i class="bi bi-check2-circle"></i> Registrar</button>
+            </div>
+            <datalist id="lista-estudiantes"></datalist>
+            <p class="form-text mb-0">La pistola lectora escribe el código y presiona Enter sola. Si el estudiante no trae el carnet, búsquelo por nombre o apellido.</p>
+          </form>
+        </section>
+
+        <section class="panel mb-4" id="ultimo" hidden aria-live="polite" aria-labelledby="t-ultimo">
+          <h2 id="t-ultimo" class="visually-hidden">Último estudiante registrado</h2>
+          <div class="ficha-estudiante mb-3">
+            <div class="avatar" id="u-avatar"></div>
+            <div class="flex-grow-1">
+              <div class="h4 mb-0 titulo-serif" id="u-nombre"></div>
+              <div class="text-secondary" id="u-grupo"></div>
+            </div>
+            <div class="text-end"><span class="estado ok" id="u-estado"><i class="bi bi-check-circle-fill"></i> Ingresó</span><div class="mono small mt-1" id="u-hora"></div></div>
+          </div>
+          <div id="u-extra" class="mb-2"></div>
+          <p class="fw-semibold mb-2">¿Tiene alguna novedad?</p>
+          <div class="row g-2">
+            <div class="col-6 col-md-3"><button class="btn btn-outline-primary w-100 btn-novedad" data-tipo="sin_carnet"><i class="bi bi-person-vcard"></i> Sin carnet</button></div>
+            <div class="col-6 col-md-3"><button class="btn btn-outline-warning text-dark w-100 btn-novedad" data-tipo="tarde"><i class="bi bi-clock-history"></i> Llegada tarde</button></div>
+            <div class="col-6 col-md-3"><button class="btn btn-outline-success w-100 btn-novedad" data-tipo="uniforme"><i class="bi bi-person-badge"></i> Uniforme</button></div>
+            <div class="col-6 col-md-3"><button class="btn btn-outline-danger w-100 btn-novedad" data-tipo="otra"><i class="bi bi-exclamation-octagon"></i> Otra</button></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="t-recientes">
+          <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+            <h2 id="t-recientes" class="mb-0">Ingresos de hoy</h2>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-sm btn-outline-primary" id="btn-lluvia" data-bs-toggle="modal" data-bs-target="#modal-lluvia"><i class="bi bi-cloud-rain-heavy"></i> Día sin control (lluvia)</button>
+              <button class="btn btn-sm btn-outline-danger" id="btn-cerrar"><i class="bi bi-lock"></i> Cerrar ingreso y avisar inasistencias</button>
+            </div>
+          </div>
+          <div class="table-responsive tabla-colyarima">
+            <table class="table table-sm mb-0">
+              <thead><tr><th scope="col">Hora</th><th scope="col">Estudiante</th><th scope="col">Grupo</th><th scope="col">Novedad</th></tr></thead>
+              <tbody id="tabla-ingresos"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <aside class="col-lg-4">
+        <section class="panel mb-4" aria-labelledby="t-salidas-p">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2"><h2 id="t-salidas-p" class="h6 mb-0"><i class="bi bi-box-arrow-right"></i> Salidas autorizadas</h2>
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modal-med"><i class="bi bi-capsule"></i> Medicamento</button></div>
+          <div id="porteria-salidas"><p class="small text-secondary mb-0">Cargando…</p></div>
+        </section>
+        <section class="panel mb-4" aria-labelledby="t-codigos">
+          <h2 id="t-codigos" class="h6"><i class="bi bi-lightbulb"></i> Códigos para probar</h2>
+          <p class="small text-secondary">Haga clic en un código para escribirlo en el campo, como si pasara el carnet por la pistola.</p>
+          <ul class="list-unstyled small mb-0" id="codigos-prueba"></ul>
+        </section>
+        <section class="destacado azul small mb-0">
+          <strong>Reglas de portería</strong>
+          <ul class="mb-0 ps-3">
+            <li>Hora de ingreso: <strong>7:00 a. m.</strong> Después de esa hora el sistema sugiere "Llegada tarde".</li>
+            <li>"Otra" exige escribir qué pasó y llega como alerta a coordinación.</li>
+            <li>El acudiente recibe un aviso neutral; el detalle lo ve dentro de la aplicación.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Ventana para el detalle de la novedad -->
+  <div class="modal fade" id="modal-novedad" tabindex="-1" aria-labelledby="t-modal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="form-novedad">
+        <div class="modal-header"><h2 class="modal-title h5" id="t-modal">Registrar novedad</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body">
+          <p class="mb-3" id="m-estudiante"></p>
+          <fieldset id="m-uniforme" class="mb-3" hidden>
+            <legend class="form-label fs-6 fw-semibold">¿Qué falta del uniforme?</legend>
+            <div class="form-check"><input class="form-check-input" type="radio" name="detalle" id="d-correa" value="correa"><label class="form-check-label" for="d-correa">Correa</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="detalle" id="d-medias" value="medias"><label class="form-check-label" for="d-medias">Medias</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="detalle" id="d-incorrecto" value="incorrecto"><label class="form-check-label" for="d-incorrecto">Uniforme incorrecto para el día</label></div>
+          </fieldset>
+          <div id="m-otra" hidden>
+            <label class="form-label fw-semibold" for="observacion">¿Qué pasó? <span class="text-danger">(obligatorio)</span></label>
+            <textarea class="form-control" id="observacion" rows="3" maxlength="500" placeholder="Describa el hecho de forma breve y objetiva."></textarea>
+            <div class="form-text">Coordinación recibe una alerta inmediata para revisar el caso.</div>
+          </div>
+          <p class="small text-secondary mt-3 mb-0"><i class="bi bi-bell"></i> Al guardar, el acudiente recibe: "Anotación de convivencia registrada en portería".</p>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar novedad</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Día sin control de ingreso -->
+  <div class="modal fade" id="modal-lluvia" tabindex="-1" aria-labelledby="t-lluvia" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="form-lluvia">
+        <div class="modal-header"><h2 class="modal-title h5" id="t-lluvia"><i class="bi bi-cloud-rain-heavy"></i> Día sin control de ingreso</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body">
+          <p>Use esta opción cuando hoy no se pueda revisar la entrada. Ese día:</p>
+          <ul class="small">
+            <li>No se envían avisos de inasistencia a los acudientes.</li>
+            <li>En los reportes no cuenta como inasistencia ni como novedad de portería.</li>
+            <li>Los docentes ven que la asistencia se toma en el salón.</li>
+          </ul>
+          <fieldset class="mb-3"><legend class="form-label fs-6 fw-semibold">Motivo</legend>
+            <div class="form-check"><input class="form-check-input" type="radio" name="motivo" id="m-lluvia" value="lluvia" checked><label class="form-check-label" for="m-lluvia">Lluvia</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="motivo" id="m-otro" value="otro"><label class="form-check-label" for="m-otro">Otro</label></div>
+          </fieldset>
+          <label class="form-label" for="lluvia-obs">Observación <span class="text-secondary small">(obligatoria si es "Otro")</span></label>
+          <input class="form-control" id="lluvia-obs" maxlength="300" placeholder="Por ejemplo: aguacero desde las 6:15 a. m.">
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button type="submit" class="btn btn-primary">Marcar el día</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-med" tabindex="-1" aria-labelledby="t-mmed" aria-hidden="true">
+    <div class="modal-dialog"><form class="modal-content" id="form-med-p" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="t-mmed"><i class="bi bi-capsule"></i> Medicamento traído por la familia</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-body"><p class="small text-secondary">Quien lo trae se lo entrega directamente al estudiante. El colegio no suministra medicamentos.</p>
+        <label class="form-label" for="mp-est">Estudiante</label><input class="form-control mb-2" id="mp-est" list="lista-estudiantes">
+        <label class="form-label" for="mp-quien">Quién lo trajo</label><select class="form-select mb-2" id="mp-quien"><option value="">Elija primero el estudiante</option></select>
+        <label class="form-label" for="mp-med">Medicamento</label><input class="form-control" id="mp-med" maxlength="200"></div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary"><i class="bi bi-save"></i> Registrar</button></div>
+    </form></div>
+  </div>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/datos-demo.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/demo/base.js"></script>
+  <script src="js/demo/sesion.js"></script>
+  <script src="js/demo/porteria.js"></script>
+  <script src="js/demo/coordinacion.js"></script>
+  <script src="js/demo/reportes.js"></script>
+  <script src="js/demo/secretaria.js"></script>
+  <script src="js/demo/acudiente.js"></script>
+  <script src="js/demo/docente.js"></script>
+  <script src="js/demo/ruta.js"></script>
+  <script src="js/demo/calendario.js"></script>
+  <script src="js/demo/academico.js"></script>
+  <script src="js/demo/novedades.js"></script>
+  <script src="js/demo/vigilancia.js"></script>
+  <script src="js/demo/salidas.js"></script>
+  <script src="js/demo/carnets.js"></script>
+  <script src="js/demo/activacion.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/porteria.js"></script>
+  <script src="js/porteria-extra.js"></script>
+</body>
+</html>

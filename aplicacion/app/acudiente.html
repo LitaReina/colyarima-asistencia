@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acudiente · Asistencia Colyarima</title>
+  <meta name="theme-color" content="#083f6e">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../img/escudo.png">
+  <link rel="stylesheet" href="../vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="demo-body">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="barra-demo py-1">
+    <div class="container d-flex flex-wrap gap-2 justify-content-between align-items-center small" style="max-width: 640px">
+      <label for="familia-demo" class="mb-0"><i class="bi bi-info-circle-fill text-warning"></i> Demo: ver como acudiente de</label>
+      <select id="familia-demo" class="form-select form-select-sm w-auto">
+        <option value="acudiente12">Samuel Ortiz Díaz (8°2)</option>
+        <option value="acudiente7">Laura Sofía y Matías Hernández Vera</option>
+        <option value="acudiente15">Karen Dayana Ramírez (10°1)</option>
+        <option value="acudiente9">Isabella León Camacho (8°2)</option>
+      </select>
+      <a href="index.html" class="link-dark fw-semibold">Cambiar de rol</a>
+    </div>
+  </div>
+  <nav class="navbar barra-app">
+    <div class="container" style="max-width: 640px">
+      <span class="navbar-brand"><img src="../img/escudo.png" alt="" width="34" height="36"> Colyarima</span>
+      <div class="d-flex align-items-center gap-2">
+        <span class="rol" data-rol>Acudiente</span>
+        <button class="btn btn-sm btn-outline-light" data-salir aria-label="Salir"><i class="bi bi-box-arrow-right"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-3" id="contenido" style="max-width: 640px">
+    <p class="mb-1 text-secondary">Hola,</p>
+    <h1 class="h4 mb-3" data-usuario></h1>
+    <div id="mis-estudiantes" class="d-flex flex-wrap gap-2 mb-3"></div>
+    <div id="filtro-hijos" class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Ver avisos de" hidden></div>
+
+    <ul class="nav nav-pills nav-fill mb-3" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#p-avisos" type="button" role="tab" aria-controls="p-avisos" aria-selected="true"><i class="bi bi-bell"></i> Avisos <span class="badge text-bg-danger" id="sin-leer" hidden></span></button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-excusa" type="button" role="tab" aria-controls="p-excusa" aria-selected="false"><i class="bi bi-file-earmark-medical"></i> Enviar excusa</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-mis-excusas" type="button" role="tab" aria-controls="p-mis-excusas" aria-selected="false"><i class="bi bi-list-check"></i> Mis excusas</button></li>
+    </ul>
+
+    <div class="tab-content">
+      <section class="tab-pane fade show active" id="p-avisos" role="tabpanel" aria-label="Avisos">
+        <div id="lista-avisos"></div>
+      </section>
+
+      <section class="tab-pane fade" id="p-excusa" role="tabpanel" aria-label="Enviar excusa">
+        <form class="panel" id="form-excusa" novalidate>
+          <h2>Excusa por inasistencia</h2>
+          <p class="small text-secondary">Tiene <strong>3 días hábiles</strong> para enviarla. Coordinación o secretaría académica la revisan y usted recibe la respuesta aquí.</p>
+          <div class="mb-3"><label class="form-label" for="ex-estudiante">Estudiante</label><select class="form-select" id="ex-estudiante" required></select></div>
+          <div class="row g-2 mb-3">
+            <div class="col"><label class="form-label" for="ex-desde">Desde</label><input class="form-control" type="date" id="ex-desde" required></div>
+            <div class="col"><label class="form-label" for="ex-hasta">Hasta</label><input class="form-control" type="date" id="ex-hasta" required></div>
+          </div>
+          <div class="mb-3"><label class="form-label" for="ex-motivo">Motivo</label>
+            <select class="form-select" id="ex-motivo" required>
+              <option value="enfermedad">Enfermedad</option><option value="cita_medica">Cita médica</option>
+              <option value="calamidad">Calamidad familiar</option><option value="viaje_tramite">Viaje o trámite familiar</option><option value="otro">Otro</option>
+            </select></div>
+          <div class="mb-3"><label class="form-label" for="ex-descripcion">Explicación breve</label>
+            <textarea class="form-control" id="ex-descripcion" rows="3" maxlength="500" required></textarea></div>
+          <div class="mb-3"><label class="form-label" for="ex-soporte">Soporte (foto JPG o PDF, máximo 5 MB)</label>
+            <input class="form-control" type="file" id="ex-soporte" accept=".jpg,.jpeg,.pdf,image/jpeg,application/pdf">
+            <div class="form-text">Por ejemplo, la orden médica o la constancia de la cita. Si no tiene soporte, igual puede enviarla.</div></div>
+          <button class="btn btn-primary w-100" type="submit"><i class="bi bi-send"></i> Enviar excusa</button>
+        </form>
+      </section>
+
+      <section class="tab-pane fade" id="p-mis-excusas" role="tabpanel" aria-label="Mis excusas">
+        <div id="lista-excusas"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/datos-demo.js"></script>
+  <script src="js/calendario.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/demo/base.js"></script>
+  <script src="js/demo/sesion.js"></script>
+  <script src="js/demo/porteria.js"></script>
+  <script src="js/demo/coordinacion.js"></script>
+  <script src="js/demo/reportes.js"></script>
+  <script src="js/demo/secretaria.js"></script>
+  <script src="js/demo/acudiente.js"></script>
+  <script src="js/demo/docente.js"></script>
+  <script src="js/demo/ruta.js"></script>
+  <script src="js/demo/calendario.js"></script>
+  <script src="js/demo/academico.js"></script>
+  <script src="js/demo/novedades.js"></script>
+  <script src="js/demo/vigilancia.js"></script>
+  <script src="js/demo/salidas.js"></script>
+  <script src="js/demo/carnets.js"></script>
+  <script src="js/demo/activacion.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/acudiente.js"></script>
+</body>
+</html>

@@ -8,7 +8,20 @@ Actividad 2. Análisis del proyecto para realizar una aplicación web
 Electiva I: Diseño de Aplicaciones Web I · Corporación Universitaria Iberoamericana
 Autores: Liliana Reina Garzón y Jean Carlos Sandoval Rosas
 
-## Pantallas por rol
+## Evolución del proyecto (metodología Scrumban)
+
+| Sprint | Fechas | Entrega | Dónde está |
+|---|---|---|---|
+| 1. Análisis y prototipo | 2 al 15 nov 2026 | Prototipo tipo wireframe (Actividad 2) | Raíz de este repositorio y https://litareina.github.io/colyarima-asistencia/ |
+| 2. Aplicación de demostración | 16 al 29 nov 2026 | Sitio y aplicación en Netlify, video (Actividad 4) | Carpeta `aplicacion/` y https://colyarima-asistencia.netlify.app |
+| 3. Accesibilidad, activación y metodología | 30 nov al 12 dic 2026 | Mejoras, tablero Kanban y documento (Actividad 5) | Carpeta `aplicacion/` |
+| 4. Paso al servidor del colegio | ene 2027 | Primera versión con PHP y MySQL | Pendiente |
+
+- **Tablero Kanban en vivo:** https://colyarima-asistencia.netlify.app/metodologia.html
+- **Historias de usuario y errores:** [issues](https://github.com/LitaReina/colyarima-asistencia/issues?q=is%3Aissue), agrupados por sprint en los [hitos](https://github.com/LitaReina/colyarima-asistencia/milestones?state=all).
+- **Guía para programadores:** `aplicacion/DESARROLLO.md`.
+
+## Pantallas por rol (prototipo del sprint 1)
 
 | N.° | Archivo | Rol | Pantalla |
 |----|---------|-----|----------|

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herramientas y desarrollo · Asistencia Colyarima</title>
+  <meta name="description" content="Herramientas, organización del código, base de datos y hosting gratuito del proyecto.">
+  <meta name="theme-color" content="#083f6e">
+  <link rel="icon" href="img/escudo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="franja-institucional py-1">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span><i class="bi bi-mortarboard"></i> Proyecto académico · Corporación Universitaria Iberoamericana</span>
+      <span>Caso real: <a href="https://www.colyarima.edu.co" target="_blank" rel="noopener">Colegio Integrado Yarima</a></span>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-colyarima sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/escudo.png" alt="Escudo del Colegio Integrado Yarima" width="46" height="49">
+        <span><strong>Asistencia Colyarima</strong><small>Ingreso, novedades y excusas</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto me-lg-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyecto.html">El proyecto</a></li>
+          <li class="nav-item"><a class="nav-link" href="como-funciona.html">Cómo funciona</a></li>
+          <li class="nav-item"><a class="nav-link active" href="herramientas.html" aria-current="page">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="metodologia.html">Metodología</a></li>
+          <li class="nav-item"><a class="nav-link" href="video.html">Video</a></li>
+          <li class="nav-item"><a class="nav-link" href="equipo.html">Equipo</a></li>
+        </ul>
+        <a class="btn btn-demo" href="app/index.html"><i class="bi bi-play-circle-fill"></i> Probar la aplicación</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="encabezado-pagina">
+    <div class="container">
+      <nav aria-label="Ruta de navegación"><ol class="breadcrumb mb-1">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Herramientas</li></ol></nav>
+      <h1>Herramientas y desarrollo</h1>
+      <p>Con qué construimos la aplicación, cómo organizamos el código y dónde la publicamos.</p>
+    </div>
+  </header>
+  <main id="contenido">
+
+    <div class="container contenido">
+      <h2 class="mt-0">Con qué se construyó</h2>
+      <p>El prototipo de la Actividad 2 ya estaba en <a class="termino" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">HTML5</a> y <a class="termino" href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">CSS3</a>, así que el paso natural fue convertirlo en una aplicación con <a class="termino" href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">JavaScript</a> y organizar el diseño con <a class="termino" href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">Bootstrap 5</a>. Para la versión que se instalaría en el colegio se programó una <a class="termino" href="https://developer.mozilla.org/es/docs/Glossary/API" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">API</a> en <a class="termino" href="https://www.php.net/manual/es/intro-whatis.php" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">PHP</a> con base de datos <a class="termino" href="https://dev.mysql.com/doc/refman/8.0/en/what-is-mysql.html" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">MySQL</a>.</p>
+
+      <div class="table-responsive tabla-colyarima">
+        <table class="table mb-0 align-middle">
+          <caption>Herramientas usadas y para qué sirvieron</caption>
+          <thead><tr><th scope="col">Herramienta</th><th scope="col">Para qué la usamos</th><th scope="col">Por qué la elegimos</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">HTML5 y CSS3</th><td>Estructura y estilos de todas las páginas</td><td>Es la base del curso y del prototipo anterior</td></tr>
+            <tr><th scope="row">Bootstrap 5.3</th><td>Rejilla adaptable, menú, botones, ventanas y avisos</td><td>Ahorra tiempo y se adapta a celular, tableta y computador</td></tr>
+            <tr><th scope="row"><a class="termino" href="https://docs.sheetjs.com/" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">SheetJS</a></th><td>Leer el Excel de Integra y descargar los reportes en Excel</td><td>Funciona en el navegador, sin instalar Excel</td></tr>
+            <tr><th scope="row"><a class="termino" href="https://lindell.me/JsBarcode/" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">JsBarcode</a></th><td>Dibujar el código de barras del carnet con el usuario de Integra</td><td>Genera el formato CODE128 que leen las pistolas del colegio</td></tr>
+            <tr><th scope="row"><a class="termino" href="https://stuk.github.io/jszip/" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">JSZip</a></th><td>Empacar en un ZIP los JPG de los carnets de un grupo</td><td>Así se descargan todos de una vez para la impresora de PVC</td></tr>
+            <tr><th scope="row">JavaScript</th><td>Lógica de cada rol, cálculos del panel y cola sin conexión</td><td>Corre en el navegador sin instalar nada</td></tr>
+            <tr><th scope="row">PHP 8 y MySQL</th><td>API, inicio de sesión, permisos y base de datos de la versión real</td><td>Lo ofrecen casi todos los hostings colombianos a bajo costo</td></tr>
+            <tr><th scope="row">Visual Studio Code</th><td>Editor de código</td><td>Gratuito y con extensiones para HTML, CSS, JavaScript y PHP</td></tr>
+            <tr><th scope="row">Git y GitHub</th><td>Control de versiones y trabajo entre los dos integrantes</td><td>Guarda el historial de cambios de cada uno</td></tr>
+            <tr><th scope="row">Netlify</th><td>Hosting gratuito del sitio publicado</td><td>Ver la comparación más abajo</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="destacado mt-4"><strong>¿Y Atom?</strong> La guía de la actividad sugiere el editor Atom, pero GitHub <a class="termino" href="https://github.blog/2022-06-08-sunsetting-atom/" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">lo descontinuó en diciembre de 2022</a> y ya no recibe actualizaciones de seguridad. Por eso trabajamos con Visual Studio Code. <a class="termino" href="https://nodejs.org/es/about" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">Node.js</a>, otra de las sugerencias, lo usamos solo para descargar Bootstrap y las fuentes con npm.</div>
+
+      <h2>Cómo está organizado el código</h2>
+      <p>Pensamos el código como un edificio con oficinas. El <strong>núcleo</strong> (<code>almacen.js</code>) es el edificio: maneja la sesión, el guardado y la conexión, pero no sabe nada de deserción ni de carnets. Cada tema es una <strong>oficina</strong> en su propio archivo dentro de <code>app/js/demo/</code> (portería, ruta de deserción, calendario, vigilancia, salidas, carnets…), que se registra sola en el núcleo. Las <strong>pantallas</strong> tienen cada una su archivo y solo le hablan al núcleo, nunca a una oficina directamente. Así, agregar más adelante el observador o las notas es sumar una oficina sin tocar las demás. Este estilo se conoce como <a class="termino" href="https://es.wikipedia.org/wiki/Programaci%C3%B3n_modular" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">programación modular</a>.</p>
+      <p>Además, el núcleo decide de dónde sacar los datos según el modo configurado:</p>
+      <ul>
+        <li><strong>Modo demostración:</strong> los datos ficticios se guardan en el <a class="termino" href="https://developer.mozilla.org/es/docs/Web/API/Window/localStorage" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">almacenamiento local del navegador</a>. Es la versión publicada en el hosting gratuito.</li>
+        <li><strong>Modo servidor:</strong> los datos van a la API en PHP, que los guarda en MySQL. Es la versión para el colegio, con usuario y contraseña por rol.</li>
+      </ul>
+      <figure class="figura">
+          <img src="img/arquitectura.png" alt="Diagrama: las pantallas llaman al núcleo almacen.js, que en modo demostración reparte cada acción al módulo que le corresponde y en modo servidor la envía a la API en PHP con MySQL" loading="lazy">
+          <figcaption><strong>Arquitectura de la aplicación.</strong> Las mismas pantallas sirven para la demostración y para la versión real; solo cambia una línea de configuración.</figcaption>
+        </figure>
+
+      <p>Así se ve una oficina por dentro. Cada módulo declara sus acciones y, si quiere, sus datos de ejemplo:</p>
+      <div class="bloque-codigo"><button class="btn btn-sm btn-light btn-copiar" type="button"><i class="bi bi-clipboard"></i> Copiar</button>
+<pre>Almacen.modulo({
+  acciones: {
+    crear_permiso(d, C) {            // d: datos de la pantalla · C: herramientas del núcleo
+      const u = C.exigir('coordinacion');   // solo coordinación da permisos
+      …
+    }
+  },
+  sembrar(e, C) { … }               // historia de ejemplo para la demostración
+});</pre></div>
+
+      <p>Así se ve una llamada desde la pantalla de portería. Es igual en los dos modos:</p>
+      <div class="bloque-codigo"><button class="btn btn-sm btn-light btn-copiar" type="button"><i class="bi bi-clipboard"></i> Copiar</button>
+<pre>const r = await Almacen.llamar('ingreso', {
+  uid: Almacen.nuevoUid(),   // identificador único: evita duplicados al sincronizar
+  codigo: '20484',           // lo escribe la pistola lectora
+  fecha: Almacen.hoy(),
+  hora: Almacen.ahora()
+});</pre></div>
+
+      <p>Para que el diseño se adapte al tamaño de la pantalla, cada página lleva la etiqueta <a class="termino" href="https://developer.mozilla.org/es/docs/Web/HTML/Viewport_meta_tag" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">meta viewport</a> y usa la <a class="termino" href="https://getbootstrap.com/docs/5.3/layout/grid/" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">rejilla de Bootstrap</a>. En el panel de coordinación, por ejemplo, los cuatro indicadores van de a dos en el celular y en una sola fila en el computador:</p>
+      <div class="bloque-codigo"><button class="btn btn-sm btn-light btn-copiar" type="button"><i class="bi bi-clipboard"></i> Copiar</button>
+<pre>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+
+&lt;div class="row g-3"&gt;
+  &lt;div class="col-6 col-lg-3"&gt;…asistencia…&lt;/div&gt;
+  &lt;div class="col-6 col-lg-3"&gt;…sin ingreso…&lt;/div&gt;
+  &lt;div class="col-6 col-lg-3"&gt;…novedades…&lt;/div&gt;
+  &lt;div class="col-6 col-lg-3"&gt;…excusas…&lt;/div&gt;
+&lt;/div&gt;</pre></div>
+
+      <h3>La base de datos</h3>
+      <p>La versión con servidor ya tiene las tablas de la primera parte: sedes, grupos, estudiantes, usuarios, la relación entre estudiantes y acudientes, la asignación de docentes, horarios, ingresos, novedades, excusas, asistencia de clase, avisos, permisos y bitácora. Los módulos nuevos de la ruta de deserción y los carnets están programados en la demostración y pasarán al servidor en la siguiente etapa, cada uno con su propia migración numerada para que la base de datos crezca ordenada. Las contraseñas se guardan cifradas con <a class="termino" href="https://www.php.net/manual/es/function.password-hash.php" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">password_hash</a> y las consultas usan <a class="termino" href="https://www.php.net/manual/es/book.pdo.php" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">PDO</a> con parámetros, lo que evita la inyección de SQL. Esta es la tabla de ingresos:</p>
+      <div class="bloque-codigo"><button class="btn btn-sm btn-light btn-copiar" type="button"><i class="bi bi-clipboard"></i> Copiar</button>
+<pre>CREATE TABLE ingresos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  uid CHAR(36) NOT NULL UNIQUE,          -- lo genera el equipo de portería
+  estudiante_id INT NOT NULL,
+  fecha DATE NOT NULL,
+  hora TIME NOT NULL,
+  medio ENUM('carnet','nombre') NOT NULL DEFAULT 'carnet',
+  registrado_por INT NOT NULL,
+  UNIQUE KEY uq_ingreso_dia (estudiante_id, fecha)
+);</pre></div>
+
+      <h2>Elección del hosting gratuito</h2>
+      <p>La actividad pide publicar el sitio en un <a class="termino" href="https://developer.mozilla.org/es/docs/Learn/Common_questions/Web_mechanics/What_is_a_web_server" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">hosting</a> gratuito. Comparamos cinco opciones pensando en dos cosas: que la profesora pueda abrir el enlace sin registrarse y que más adelante el colegio pueda tener la versión con base de datos.</p>
+      <div class="table-responsive tabla-colyarima">
+        <table class="table mb-0 align-middle">
+          <caption>Comparación de hostings gratuitos</caption>
+          <thead><tr><th scope="col">Servicio</th><th scope="col" class="text-center">Sitio estático</th><th scope="col" class="text-center">PHP y MySQL</th><th scope="col" class="text-center">HTTPS incluido</th><th scope="col">Observación</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a class="termino" href="https://docs.netlify.com/" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">Netlify</a></th><td class="celda-si">Sí</td><td class="celda-no">No</td><td class="celda-si">Sí</td><td>Publica arrastrando la carpeta o desde GitHub; da una dirección propia</td></tr>
+            <tr><th scope="row"><a class="termino" href="https://docs.github.com/es/pages" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">GitHub Pages</a></th><td class="celda-si">Sí</td><td class="celda-no">No</td><td class="celda-si">Sí</td><td>Ya lo usamos para el wireframe de la Actividad 2</td></tr>
+            <tr><th scope="row"><a class="termino" href="https://vercel.com/docs" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">Vercel</a></th><td class="celda-si">Sí</td><td class="celda-no">No</td><td class="celda-si">Sí</td><td>Pensado para proyectos con frameworks de JavaScript</td></tr>
+            <tr><th scope="row"><a class="termino" href="https://firebase.google.com/docs/hosting?hl=es" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">Firebase Hosting</a></th><td class="celda-si">Sí</td><td class="celda-parcial">Otra base</td><td class="celda-si">Sí</td><td>Su base de datos no es MySQL y los datos quedan en servidores de Google</td></tr>
+            <tr><th scope="row"><a class="termino" href="https://www.infinityfree.com/" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">InfinityFree</a></th><td class="celda-si">Sí</td><td class="celda-si">Sí</td><td class="celda-parcial">Manual</td><td>Sirve para probar la API, pero es lento y limita las peticiones</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3">Elegimos <strong>Netlify</strong> para la versión publicada porque el modo demostración no necesita servidor, la dirección abre sin registrarse y cada cambio se publica en segundos. La versión con PHP y MySQL se instalará en un hosting colombiano pagado por el colegio, donde los datos de los estudiantes quedan bajo su control.</p>
+
+      <h2>Pasos que seguimos</h2>
+      <ol class="pasos">
+        <li>Revisamos el wireframe de la Actividad 2 y escogimos las pantallas con más uso: portería, acudiente, coordinación, docente, orientación y secretaría académica.</li>
+        <li>Descargamos Bootstrap, los íconos y las fuentes con npm y los dejamos dentro del proyecto para que funcione sin internet.</li>
+        <li>Programamos las pantallas y la capa de datos, primero en modo demostración.</li>
+        <li>Diseñamos la base de datos y la API en PHP, y las probamos con MySQL en un computador local.</li>
+        <li>Con el colegio definimos la ruta de prevención de la deserción, las reglas del Pacto de Convivencia y lo que necesita cada rol, y lo programamos por módulos.</li>
+        <li>Probamos cada rol con pruebas automáticas en el navegador, en computador y en celular.</li>
+        <li>Revisamos el sitio en celular y computador, la ortografía y que todos los enlaces abrieran.</li>
+        <li>Publicamos la carpeta en Netlify y grabamos el video de demostración.</li>
+      </ol>
+
+      <h2>La misma aplicación en el celular</h2>
+      <div class="row g-4 align-items-center">
+        <div class="col-md-5 col-lg-4"><figure class="figura">
+          <video controls preload="metadata" playsinline muted poster="img/capturas/acudiente.png" aria-label="Vista del acudiente en celular">
+            <source src="media/clip-acudiente.mp4" type="video/mp4">
+            Su navegador no puede reproducir este video.
+          </video>
+          <figcaption><strong>Vista del acudiente en celular.</strong> Video corto sin audio: el acudiente ve el aviso y marca enterado.</figcaption>
+        </figure></div>
+        <div class="col-md-7 col-lg-8">
+          <p>Las pantallas del acudiente se diseñaron primero para celular, porque es desde donde las familias de Yarima revisan todo. Con el <a class="termino" href="https://developer.mozilla.org/es/docs/Learn/CSS/CSS_layout/Responsive_Design" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">diseño adaptable</a> de Bootstrap, el mismo código se acomoda a una columna en el teléfono y a varias en el computador, sin hacer dos versiones.</p>
+          <p class="mb-0">El código fuente completo, con la API y el esquema de la base de datos, está en el repositorio del proyecto en GitHub.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h2>Asistencia Colyarima</h2>
+          <p class="mb-0">Aplicación web para el control de ingreso, las novedades de portería y las excusas del Colegio Integrado Yarima, corregimiento de Yarima, San Vicente de Chucurí (Santander).</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2>Secciones</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="proyecto.html">El proyecto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="herramientas.html">Herramientas</a></li>
+            <li><a href="app/index.html">Probar la aplicación</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2>Curso</h2>
+          <p class="mb-0">Electiva I: Diseño de Aplicaciones Web I<br>Actividades 4 y 5 · Herramientas y metodología ágil<br><a href="equipo.html">Equipo de trabajo</a></p>
+        </div>
+      </div>
+      <p class="legal mb-0">Proyecto académico, no es un sitio oficial del colegio. Los estudiantes, acudientes y docentes que aparecen en la demostración son ficticios. © <span id="anio">2026</span> Liliana Reina Garzón y Jean Carlos Sandoval Rosas.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/sitio.js"></script>
+</body>
+</html>

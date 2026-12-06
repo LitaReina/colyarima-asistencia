@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metodología ágil · Asistencia Colyarima</title>
+  <meta name="description" content="Cómo organizamos el proyecto con Scrumban: sprints, historias de usuario, tablero Kanban y pruebas.">
+  <meta name="theme-color" content="#083f6e">
+  <link rel="icon" href="img/escudo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="franja-institucional py-1">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span><i class="bi bi-mortarboard"></i> Proyecto académico · Corporación Universitaria Iberoamericana</span>
+      <span>Caso real: <a href="https://www.colyarima.edu.co" target="_blank" rel="noopener">Colegio Integrado Yarima</a></span>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-colyarima sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/escudo.png" alt="Escudo del Colegio Integrado Yarima" width="46" height="49">
+        <span><strong>Asistencia Colyarima</strong><small>Ingreso, novedades y excusas</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto me-lg-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyecto.html">El proyecto</a></li>
+          <li class="nav-item"><a class="nav-link" href="como-funciona.html">Cómo funciona</a></li>
+          <li class="nav-item"><a class="nav-link" href="herramientas.html">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link active" href="metodologia.html" aria-current="page">Metodología</a></li>
+          <li class="nav-item"><a class="nav-link" href="video.html">Video</a></li>
+          <li class="nav-item"><a class="nav-link" href="equipo.html">Equipo</a></li>
+        </ul>
+        <a class="btn btn-demo" href="app/index.html"><i class="bi bi-play-circle-fill"></i> Probar la aplicación</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="encabezado-pagina">
+    <div class="container">
+      <nav aria-label="Ruta de navegación"><ol class="breadcrumb mb-1">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Metodología</li></ol></nav>
+      <h1>Metodología ágil</h1>
+      <p>Cómo organizamos el trabajo con Scrumban: sprints, historias de usuario, tablero Kanban, errores y pruebas.</p>
+    </div>
+  </header>
+  <main id="contenido">
+
+    <div class="container contenido">
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <h2 class="mt-0">Por qué Scrumban</h2>
+          <p>Somos un equipo de dos personas que estudia y trabaja, y la persona que más conoce el problema, la secretaría académica del colegio, está dentro del equipo. Necesitábamos entregas cortas con fecha fija, porque cada actividad del curso es una entrega, y al mismo tiempo un flujo que aceptara pedidos nuevos sin esperar a que terminara el ciclo.</p>
+          <p>Por eso combinamos dos <a class="termino" href="https://es.wikipedia.org/wiki/Scrumban" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">métodos ágiles</a>: de Scrum tomamos los sprints, la planeación, la reunión diaria corta y la revisión al final; de Kanban, el tablero visible y el límite de trabajo en curso. El resultado se conoce como Scrumban.</p>
+          <h2>Cómo trabajamos</h2>
+          <ul class="chulos">
+            <li><strong>Dueña del producto:</strong> Liliana Reina Garzón, que además es secretaria académica de Colyarima y conoce el proceso de primera mano.</li>
+            <li><strong>Equipo de desarrollo y pruebas:</strong> Liliana Reina Garzón y Jean Carlos Sandoval Rosas.</li>
+            <li><strong>Usuarios que prueban:</strong> personas de la comunidad que hacen el papel de portería, acudiente y coordinación.</li>
+            <li><strong>Reunión diaria de 15 minutos:</strong> qué hice, qué voy a hacer y qué me frena. Quien no puede conectarse deja su reporte por escrito.</li>
+            <li><strong>Límite de trabajo:</strong> máximo 2 tarjetas en curso y 2 en pruebas. Si la columna está llena, se termina algo antes de empezar otra cosa.</li>
+          </ul>
+        </div>
+        <div class="col-lg-5">
+          <h2 class="mt-0">Sprints</h2>
+          <ol class="small"><li><strong>Sprint 1: análisis y prototipo</strong> <span class="text-secondary">(2 nov 2026 a 15 nov 2026)</span><br>Entender el problema del libro de portería y validar las pantallas con un prototipo tipo wireframe. <em>Entrega: Prototipo tipo wireframe publicado en GitHub Pages (Actividad 2).</em></li>
+<li><strong>Sprint 2: aplicación de demostración</strong> <span class="text-secondary">(16 nov 2026 a 29 nov 2026)</span><br>Programar los módulos principales con datos ficticios y publicar el sitio en Netlify. <em>Entrega: Sitio y aplicación de demostración en Netlify, con video en YouTube (Actividad 4).</em></li>
+<li><strong>Sprint 3: accesibilidad, activación y metodología</strong> <span class="text-secondary">(30 nov 2026 a 12 dic 2026)</span><br>Hacer la aplicación accesible, permitir que el acudiente active su cuenta solo y mostrar cómo se organiza el trabajo. <em>Entrega: Sitio con mejoras, tablero Kanban en GitHub y documento de la metodología (Actividad 5).</em></li>
+<li><strong>Sprint 4: paso al servidor del colegio</strong> <span class="text-secondary">(12 ene 2027 a 29 ene 2027)</span><br>Llevar a PHP y MySQL los módulos que hoy solo están en la demostración. <em>Entrega: Primera versión instalada en el hosting del colegio.</em></li></ol>
+          <div class="destacado azul small"><strong>Seguimiento en GitHub.</strong> Las historias y los errores están en los <a href="https://github.com/LitaReina/colyarima-asistencia/issues?q=is%3Aissue" target="_blank" rel="noopener">issues del repositorio</a>, agrupados por sprint en los <a href="https://github.com/LitaReina/colyarima-asistencia/milestones?state=all" target="_blank" rel="noopener">hitos</a>.</div>
+        </div>
+      </div>
+
+      <h2 id="t-tablero">Tablero Kanban</h2>
+      <p>El tablero se lee en vivo desde GitHub. Cada tarjeta es un issue; la columna sale de su etiqueta de estado y las cerradas pasan a "Hecho".</p>
+      <p class="small text-secondary" id="kanban-fuente" aria-live="polite">Cargando el tablero…</p>
+      <div class="kanban" id="kanban" aria-labelledby="t-tablero"></div>
+      <script type="application/json" id="kanban-respaldo">{"historias": [{"id": "HU-01", "titulo": "registrar el ingreso pasando el carnet por el lector", "estado": "Hecho"}, {"id": "HU-02", "titulo": "anotar las novedades de la entrada (sin carnet, uniforme incompleto)", "estado": "Hecho"}, {"id": "HU-03", "titulo": "recibir un aviso el mismo día en que mi hijo falta o tiene una novedad", "estado": "Hecho"}, {"id": "HU-04", "titulo": "enviar la excusa con su soporte desde el celular", "estado": "Hecho"}, {"id": "HU-05", "titulo": "ver en un panel las novedades y ausencias del día por grupo", "estado": "Hecho"}, {"id": "HU-06", "titulo": "que la aplicación active una ruta de prevención cuando un estudiante acumula faltas", "estado": "Hecho"}, {"id": "HU-07", "titulo": "tomar la lista de mi clase y registrar seguimientos", "estado": "Hecho"}, {"id": "HU-08", "titulo": "llevar notas reservadas de cada caso", "estado": "Hecho"}, {"id": "HU-09", "titulo": "cargar los estudiantes desde Excel y promoverlos de año", "estado": "Hecho"}, {"id": "HU-10", "titulo": "diseñar y generar los carnets con mi propio fondo", "estado": "Hecho"}, {"id": "HU-11", "titulo": "autorizar las salidas anticipadas y escoger quién recoge al estudiante", "estado": "Hecho"}, {"id": "HU-12", "titulo": "activar mi cuenta con mi cédula y los datos de mi hijo", "estado": "Hecho"}, {"id": "HU-13", "titulo": "que los textos tengan buen contraste y el foco se vea", "estado": "Hecho"}, {"id": "HU-14", "titulo": "ver en el sitio cómo se organizó el proyecto", "estado": "Hecho"}, {"id": "HU-15", "titulo": "que la carga masiva del servidor guarde la fecha de nacimiento", "estado": "Pendiente"}, {"id": "HU-16", "titulo": "tener la ruta de deserción, las salidas y los carnets en el servidor del colegio", "estado": "Pendiente"}, {"id": "HU-17", "titulo": "recibir los avisos urgentes por mensaje de texto o WhatsApp", "estado": "Pendiente"}], "errores": [{"id": "E-01", "titulo": "El conteo de faltas seguidas quedaba corrido un día", "estado": "Cerrado"}, {"id": "E-02", "titulo": "La tabla del oficio de remisión salía con una columna muy angosta", "estado": "Cerrado"}, {"id": "E-03", "titulo": "Eventos repetidos en la línea de tiempo del expediente", "estado": "Cerrado"}, {"id": "E-04", "titulo": "El campo \"contacto\" se enviaba también en las reuniones", "estado": "Cerrado"}, {"id": "E-05", "titulo": "La firma del acta decía \"Coordinación de convivencia\"", "estado": "Cerrado"}, {"id": "E-06", "titulo": "Al separar el código en módulos se perdieron datos de secretaría", "estado": "Cerrado"}, {"id": "E-07", "titulo": "El generador de páginas se detenía si faltaba una pantalla", "estado": "Cerrado"}, {"id": "E-08", "titulo": "63 textos con contraste insuficiente (WCAG 2.1 AA)", "estado": "Cerrado"}, {"id": "E-09", "titulo": "El servidor permitía volver a activar una cuenta ya activa", "estado": "Cerrado"}, {"id": "E-10", "titulo": "La activación no tenía límite de intentos", "estado": "Cerrado"}, {"id": "E-11", "titulo": "El servidor no guarda la fecha de nacimiento del estudiante", "estado": "Abierto"}]}</script>
+
+      <h2>Historias de usuario</h2>
+      <div class="tabla-colyarima table-responsive">
+        <table class="table mb-0 small">
+          <caption>Backlog del producto. Los puntos estiman el esfuerzo relativo.</caption>
+          <thead><tr><th scope="col">Id</th><th scope="col">Historia</th><th scope="col">Prioridad</th><th scope="col">Puntos</th><th scope="col">Sprint</th><th scope="col">Estado</th></tr></thead>
+          <tbody><tr><th scope="row" class="text-nowrap">HU-01</th><td>Como personal de portería, quiero registrar el ingreso pasando el carnet por el lector, para que la hora de llegada quede guardada sin escribir en el libro.</td><td>Alta</td><td>5</td><td>2</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-02</th><td>Como personal de portería, quiero anotar las novedades de la entrada (sin carnet, uniforme incompleto), para que coordinación no tenga que contar el libro a mano.</td><td>Alta</td><td>3</td><td>2</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-03</th><td>Como acudiente, quiero recibir un aviso el mismo día en que mi hijo falta o tiene una novedad, para enterarme a tiempo y no cuando la nota ya bajó.</td><td>Alta</td><td>5</td><td>2</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-04</th><td>Como acudiente, quiero enviar la excusa con su soporte desde el celular, para no tener que llevar el papel al colegio.</td><td>Alta</td><td>5</td><td>2</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-05</th><td>Como coordinador, quiero ver en un panel las novedades y ausencias del día por grupo, para decidir rápido y valorar el comportamiento con datos.</td><td>Alta</td><td>5</td><td>2</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-06</th><td>Como coordinador, quiero que la aplicación active una ruta de prevención cuando un estudiante acumula faltas, para actuar antes de que deserte.</td><td>Alta</td><td>8</td><td>2</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-07</th><td>Como docente, quiero tomar la lista de mi clase y registrar seguimientos, para que la asistencia por materia alimente la ruta de deserción.</td><td>Media</td><td>5</td><td>2</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-08</th><td>Como docente orientadora, quiero llevar notas reservadas de cada caso, para proteger la información del estudiante.</td><td>Media</td><td>3</td><td>2</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-09</th><td>Como secretaria académica, quiero cargar los estudiantes desde Excel y promoverlos de año, para no digitar uno por uno.</td><td>Alta</td><td>8</td><td>2</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-10</th><td>Como secretaria académica, quiero diseñar y generar los carnets con mi propio fondo, para imprimirlos sin contratar otra plataforma.</td><td>Media</td><td>8</td><td>2</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-11</th><td>Como coordinador, quiero autorizar las salidas anticipadas y escoger quién recoge al estudiante, para que solo salga con un acudiente registrado.</td><td>Alta</td><td>5</td><td>2</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-12</th><td>Como acudiente, quiero activar mi cuenta con mi cédula y los datos de mi hijo, para no tener que ir al colegio a pedir una contraseña.</td><td>Alta</td><td>5</td><td>3</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-13</th><td>Como usuario con baja visión o que navega con el teclado, quiero que los textos tengan buen contraste y el foco se vea, para poder usar la aplicación sin ayuda.</td><td>Alta</td><td>3</td><td>3</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-14</th><td>Como docente evaluadora, quiero ver en el sitio cómo se organizó el proyecto, para revisar las historias, el tablero y las pruebas.</td><td>Media</td><td>3</td><td>3</td><td><span class="estado ok">Hecho</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-15</th><td>Como secretaria académica, quiero que la carga masiva del servidor guarde la fecha de nacimiento, para que la activación del acudiente funcione con los datos reales.</td><td>Alta</td><td>3</td><td>4</td><td><span class="estado gris">Pendiente</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-16</th><td>Como coordinador, quiero tener la ruta de deserción, las salidas y los carnets en el servidor del colegio, para usarlos con datos reales y no solo en la demostración.</td><td>Alta</td><td>13</td><td>4</td><td><span class="estado gris">Pendiente</span></td></tr>
+<tr><th scope="row" class="text-nowrap">HU-17</th><td>Como acudiente, quiero recibir los avisos urgentes por mensaje de texto o WhatsApp, para enterarme aunque no abra la aplicación.</td><td>Baja</td><td>8</td><td>Por definir</td><td><span class="estado gris">Pendiente</span></td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="row g-5 mt-1">
+        <div class="col-lg-6">
+          <h2>Pruebas</h2>
+          <p><strong>Automáticas.</strong> Antes de publicar, unos scripts con Playwright abren la aplicación en un navegador sin ventana y recorren cada rol. En el sprint 3 sumamos una revisión de accesibilidad con axe-core sobre las 21 páginas: encontró 63 fallas de contraste y, después de corregirlas, ninguna.</p>
+          <p><strong>Con usuarios.</strong> Personas de la comunidad hacen cuatro tareas en la demostración sin que les expliquemos cómo, mientras anotamos dónde dudan. Lo que encontramos se registra como issue con la etiqueta "prueba de usuario".</p>
+        </div>
+        <div class="col-lg-6">
+          <h2>Cambios que pidió el colegio</h2>
+          <ul class="small">
+            <li>Editar las horas de clase, descansos y salidas, que antes estaban fijas.</li>
+            <li>Marcar quién repite o no continúa antes de iniciar el año y volver a cargar el Consolidado.</li>
+            <li>Cargar un fondo propio para el carnet.</li>
+            <li>Activar la cuenta del acudiente sin ir al colegio.</li>
+          </ul>
+          <p class="small">Cada pedido entró como tarjeta al tablero y se atendió en el sprint siguiente, sin rehacer el plan completo.</p>
+        </div>
+      </div>
+    </div>
+    <script src="js/kanban.js"></script>
+  </main>
+
+  <footer class="pie">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h2>Asistencia Colyarima</h2>
+          <p class="mb-0">Aplicación web para el control de ingreso, las novedades de portería y las excusas del Colegio Integrado Yarima, corregimiento de Yarima, San Vicente de Chucurí (Santander).</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2>Secciones</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="proyecto.html">El proyecto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="herramientas.html">Herramientas</a></li>
+            <li><a href="app/index.html">Probar la aplicación</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2>Curso</h2>
+          <p class="mb-0">Electiva I: Diseño de Aplicaciones Web I<br>Actividades 4 y 5 · Herramientas y metodología ágil<br><a href="equipo.html">Equipo de trabajo</a></p>
+        </div>
+      </div>
+      <p class="legal mb-0">Proyecto académico, no es un sitio oficial del colegio. Los estudiantes, acudientes y docentes que aparecen en la demostración son ficticios. © <span id="anio">2026</span> Liliana Reina Garzón y Jean Carlos Sandoval Rosas.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/sitio.js"></script>
+</body>
+</html>

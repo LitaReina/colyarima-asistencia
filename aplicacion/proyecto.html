@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El proyecto · Asistencia Colyarima</title>
+  <meta name="description" content="Problema, objetivos y alcance de la primera fase de Asistencia Colyarima.">
+  <meta name="theme-color" content="#083f6e">
+  <link rel="icon" href="img/escudo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="franja-institucional py-1">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span><i class="bi bi-mortarboard"></i> Proyecto académico · Corporación Universitaria Iberoamericana</span>
+      <span>Caso real: <a href="https://www.colyarima.edu.co" target="_blank" rel="noopener">Colegio Integrado Yarima</a></span>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-colyarima sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/escudo.png" alt="Escudo del Colegio Integrado Yarima" width="46" height="49">
+        <span><strong>Asistencia Colyarima</strong><small>Ingreso, novedades y excusas</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto me-lg-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="proyecto.html" aria-current="page">El proyecto</a></li>
+          <li class="nav-item"><a class="nav-link" href="como-funciona.html">Cómo funciona</a></li>
+          <li class="nav-item"><a class="nav-link" href="herramientas.html">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="metodologia.html">Metodología</a></li>
+          <li class="nav-item"><a class="nav-link" href="video.html">Video</a></li>
+          <li class="nav-item"><a class="nav-link" href="equipo.html">Equipo</a></li>
+        </ul>
+        <a class="btn btn-demo" href="app/index.html"><i class="bi bi-play-circle-fill"></i> Probar la aplicación</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="encabezado-pagina">
+    <div class="container">
+      <nav aria-label="Ruta de navegación"><ol class="breadcrumb mb-1">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">El proyecto</li></ol></nav>
+      <h1>El proyecto</h1>
+      <p>Por qué el colegio necesita pasar el libro de portería a una aplicación y qué incluye esta primera fase.</p>
+    </div>
+  </header>
+  <main id="contenido">
+
+    <div class="container contenido">
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <h2 class="mt-0">La situación en el colegio</h2>
+          <p>El Colegio Integrado Yarima queda en el corregimiento de Yarima, en San Vicente de Chucurí (Santander). Es un colegio rural con jornada única, ingreso a las 7:00 a. m. y cerca de 750 estudiantes entre la sede principal y seis escuelas de vereda. El bachillerato solo se ofrece en la sede principal, así que los jóvenes de El Paraíso, Puerto Rico, Los Colorados, Las Clavellinas, Campo 50 o La Cristalina llegan cada día a pie, en moto, en bicicleta o en el bus de la línea intermunicipal, porque hoy no hay transporte escolar.</p>
+          <p>En los grados superiores, el director de grupo muchas veces no dicta todas las materias, y hay directores que ven a sus estudiantes una sola vez a la semana. Así es muy difícil saber si un estudiante vino todos los días, si estuvo en todas las clases o si está evadiendo una materia. La asistencia se anota en planillas de papel que no todos los docentes llevan, y lo que pasa en portería queda en un libro que se revisa al cierre del periodo.</p>
+          <p>Cuando por fin se nota la ausencia, el estudiante puede llevar semanas sin venir y la familia, muchas veces, tampoco lo sabía. A eso se suman la distancia de las veredas y la mala señal, que hacen difícil el contacto con los padres. El colegio es garante de los derechos de sus estudiantes, y para cumplir ese papel necesita datos reales, saber a tiempo quién está faltando, actuar con la familia y dejar soporte de cada paso por si hay que acudir a las autoridades.</p>
+          <h3>Lo que se pierde con el libro</h3>
+          <ul>
+            <li>El acudiente no sabe de una anotación hasta que ve la nota de comportamiento.</li>
+            <li>No queda constancia de que la familia fue informada.</li>
+            <li>Las excusas en papel se extravían o llegan cuando ya pasó el plazo.</li>
+            <li>Nadie sabe si un estudiante que entró por portería llegó al salón.</li>
+            <li>Las llamadas y reuniones con la familia no quedan documentadas, y cuando un caso llega a la Comisaría de Familia falta el soporte.</li>
+          </ul>
+        </div>
+        <div class="col-lg-5">
+          <figure class="figura">
+          <img src="img/capturas/coordinacion.png" alt="Panel de coordinación con indicadores del día, una alerta de otra novedad y la lista de reincidencia" loading="lazy">
+          <figcaption><strong>Panel del día.</strong> Coordinación ve en una sola pantalla lo que antes tenía que buscar en el libro.</figcaption>
+        </figure>
+        </div>
+      </div>
+
+      <h2>Objetivos</h2>
+      <p><strong>Objetivo general.</strong> Desarrollar una aplicación web que controle la asistencia de los estudiantes del Colegio Integrado Yarima desde la portería hasta el salón, mantenga informada a la familia el mismo día y active una ruta de seguimiento documentada para prevenir la deserción escolar.</p>
+      <p class="mb-2"><strong>Objetivos específicos:</strong></p>
+      <ol>
+        <li>Programar el registro de ingreso por código de barras o por nombre, con las novedades que hoy se anotan en el libro.</li>
+        <li>Enviar al acudiente un aviso sin datos sensibles y guardar la constancia de que lo leyó.</li>
+        <li>Permitir que la excusa llegue desde el celular con su soporte en JPG o PDF.</li>
+        <li>Mostrar a coordinación los totales del día, las alertas y los casos de reincidencia.</li>
+        <li>Abrir y escalar casos de inasistencia por escalones (director de grupo, orientación y coordinación), con expediente, actas para firmar y oficio de remisión a la Comisaría de Familia.</li>
+        <li>Calcular un índice de riesgo de deserción con la asistencia, las señales de los docentes y el contexto del estudiante.</li>
+        <li>Dar a secretaría académica la carga masiva de estudiantes desde Excel y reportes por fechas con las letras T, U y C para el cierre del periodo.</li>
+        <li>Dejar la aplicación lista para funcionar sin conexión en portería.</li>
+      </ol>
+
+      <h2>Antes y después</h2>
+      <div class="table-responsive tabla-colyarima">
+        <table class="table mb-0">
+          <caption>Comparación del proceso actual con el propuesto</caption>
+          <thead><tr><th scope="col">Momento</th><th scope="col">Hoy, con el libro</th><th scope="col">Con Asistencia Colyarima</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Llegada del estudiante</th><td>Se anota a mano solo si hay novedad</td><td>Se pasa el carnet y queda la hora de todos los ingresos</td></tr>
+            <tr><th scope="row">Novedad en portería</th><td>Queda en el libro</td><td>Aviso neutral al acudiente en ese momento</td></tr>
+            <tr><th scope="row">Inasistencia</th><td>La familia no se entera ese día</td><td>Al cerrar el ingreso, cada acudiente recibe el aviso</td></tr>
+            <tr><th scope="row">Excusa</th><td>Papel que llega a coordinación cuando se puede</td><td>Formulario con soporte y respuesta en la aplicación</td></tr>
+            <tr><th scope="row">Cierre del periodo</th><td>Revisión del libro nombre por nombre</td><td>Totales por grupo y reincidencia calculados</td></tr>
+            <tr><th scope="row">Estudiante que falta varios días</th><td>Se nota tarde, a veces al final del periodo</td><td>Aviso a la familia con tres faltas seguidas y caso abierto con cinco</td></tr>
+            <tr><th scope="row">Llamadas y reuniones con la familia</th><td>No quedan registradas o quedan en un cuaderno</td><td>Expediente con fecha, asistentes, compromisos y acta firmada escaneada</td></tr>
+            <tr><th scope="row">Caso que no mejora</th><td>Se arma el soporte a última hora</td><td>Oficio de remisión con la cronología y las actas como anexos</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Alcance de la primera fase</h2>
+      <p>Esta entrega se concentra en la asistencia y la prevención de la deserción, que es el problema que se quiere resolver primero. Lo administrativo y lo académico quedan planeados para fases posteriores.</p>
+      <div class="table-responsive tabla-colyarima">
+        <table class="table mb-0 align-middle">
+          <caption>Qué incluye la primera fase</caption>
+          <thead><tr><th scope="col">Función</th><th scope="col" class="text-center">Primera fase</th><th scope="col">Comentario</th></tr></thead>
+          <tbody>
+            <tr><td>Ingreso con carnet o por nombre</td><td class="celda-si">Sí</td><td>Con pistola lectora o teclado</td></tr>
+            <tr><td>Novedades de portería y avisos al acudiente</td><td class="celda-si">Sí</td><td>Sin carnet, llegada tarde, uniforme y otra</td></tr>
+            <tr><td>Excusas con soporte</td><td class="celda-si">Sí</td><td>JPG o PDF, máximo 5 MB</td></tr>
+            <tr><td>Lista de clase del docente</td><td class="celda-si">Sí</td><td>Con alerta de posible evasión</td></tr>
+            <tr><td>Matrícula y carga masiva desde Excel o CSV</td><td class="celda-si">Sí</td><td>Por secretaría académica, con revisión antes de guardar</td></tr>
+            <tr><td>Reportes por fechas, sede y grupo</td><td class="celda-si">Sí</td><td>Planilla T, U, C; descarga en Excel o PDF</td></tr>
+            <tr><td>Días sin control de ingreso por lluvia</td><td class="celda-si">Sí</td><td>No generan avisos ni inasistencias</td></tr>
+            <tr><td>Ruta de prevención de la deserción</td><td class="celda-si">Sí</td><td>Escalones, expediente, actas, informe de orientación y remisión</td></tr>
+            <tr><td>Índice de riesgo y tablero de cifras</td><td class="celda-si">Sí</td><td>Por sede, grupo, vereda y medio de transporte</td></tr>
+            <tr><td>Calendario, docentes, carga académica y horarios</td><td class="celda-si">Sí</td><td>Periodos de 10 y 8 semanas, recesos y festivos automáticos</td></tr>
+            <tr><td>Permisos, cambios de horario, comunicados y aseo</td><td class="celda-si">Sí</td><td>Los ven portería, docentes y familias</td></tr>
+            <tr><td>Turnos de vigilancia y salidas anticipadas</td><td class="celda-si">Sí</td><td>Solo coordinación autoriza la salida; portería verifica la cédula</td></tr>
+            <tr><td>Fotos y carnets en PVC</td><td class="celda-si">Sí</td><td>Diseño por año, código de barras con el usuario de Integra, duplicados</td></tr>
+            <tr><td>Años lectivos</td><td class="celda-si">Sí</td><td>Promoción al grado siguiente y el historial queda guardado</td></tr>
+            <tr><td>Trabajo sin conexión en portería</td><td class="celda-parcial">Parcial</td><td>Listo en el código; se prueba en el piloto</td></tr>
+            <tr><td>Avisos por WhatsApp o mensaje de texto</td><td class="celda-no">Después</td><td>Requiere contratar el servicio</td></tr>
+            <tr><td>Datos socioeconómicos (SISBÉN, víctimas, discapacidad)</td><td class="celda-no">Después</td><td>Son datos sensibles que requieren autorización del acudiente</td></tr>
+            <tr><td>Certificados, contrato de matrícula y documentos de secretaría</td><td class="celda-no">Después</td><td>Fase administrativa de la plataforma</td></tr>
+            <tr><td>Notas, observador y mensajería con docentes</td><td class="celda-no">Después</td><td>Futuras fases de la plataforma del colegio</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row g-5 mt-1">
+        <div class="col-lg-6">
+          <h2>Reglas del colegio que respeta</h2>
+          <ul>
+            <li>Novedades de portería: <strong>sin carnet</strong>, <strong>llegada tarde</strong>, <strong>uniforme</strong> (correa, medias o uniforme incorrecto) y <strong>otra</strong>.</li>
+            <li>"Otra" obliga a escribir qué pasó y llega como alerta a coordinación, que decide si es anotación, falta del manual de convivencia o si la anula con un motivo.</li>
+            <li>Reincidencia: tres días de ingreso seguidos con anotación.</li>
+            <li>Ruta por faltas sin excusa: 3 seguidas, aviso al acudiente; 5 seguidas u 8 en el periodo, caso del director de grupo; 10 seguidas o 12 en el periodo, orientación; 15 seguidas, coordinación, SIMPADE y remisión. Coordinación puede ajustar estas cifras si el Consejo Directivo las cambia.</li>
+            <li>Las excusas las aprueban coordinación o secretaría académica. Hay tres días hábiles para enviarlas.</li>
+            <li>Si el docente marca presente a alguien sin registro de portería, se reporta el ingreso y se anula el aviso de inasistencia.</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <h2>Así se registra una novedad</h2>
+          <figure class="figura">
+          <video controls preload="metadata" playsinline muted poster="img/capturas/porteria.png" aria-label="Registro en portería">
+            <source src="media/clip-porteria.mp4" type="video/mp4">
+            Su navegador no puede reproducir este video.
+          </video>
+          <figcaption><strong>Registro en portería.</strong> Video corto sin audio: se pasa un carnet y se registra una novedad de uniforme.</figcaption>
+        </figure>
+        </div>
+      </div>
+
+      <div class="destacado verde mt-4">
+        <h2 class="h5 mt-0"><i class="bi bi-shield-lock"></i> Datos de menores de edad</h2>
+        <p class="mb-0">La aplicación trata datos de niños, niñas y adolescentes, así que sigue la <a class="termino" href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">Ley 1581 de 2012</a> de protección de datos personales. Los avisos nunca dicen el motivo de la anotación, cada rol ve solo lo que necesita y la base de datos de la versión real quedará en un hosting colombiano administrado por el colegio. En esta demostración no hay un solo dato real.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h2>Asistencia Colyarima</h2>
+          <p class="mb-0">Aplicación web para el control de ingreso, las novedades de portería y las excusas del Colegio Integrado Yarima, corregimiento de Yarima, San Vicente de Chucurí (Santander).</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2>Secciones</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="proyecto.html">El proyecto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="herramientas.html">Herramientas</a></li>
+            <li><a href="app/index.html">Probar la aplicación</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2>Curso</h2>
+          <p class="mb-0">Electiva I: Diseño de Aplicaciones Web I<br>Actividades 4 y 5 · Herramientas y metodología ágil<br><a href="equipo.html">Equipo de trabajo</a></p>
+        </div>
+      </div>
+      <p class="legal mb-0">Proyecto académico, no es un sitio oficial del colegio. Los estudiantes, acudientes y docentes que aparecen en la demostración son ficticios. © <span id="anio">2026</span> Liliana Reina Garzón y Jean Carlos Sandoval Rosas.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/sitio.js"></script>
+</body>
+</html>

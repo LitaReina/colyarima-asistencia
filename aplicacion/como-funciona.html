@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo funciona · Asistencia Colyarima</title>
+  <meta name="description" content="Recorrido por los roles de portería, acudiente, coordinación y docente.">
+  <meta name="theme-color" content="#083f6e">
+  <link rel="icon" href="img/escudo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="franja-institucional py-1">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span><i class="bi bi-mortarboard"></i> Proyecto académico · Corporación Universitaria Iberoamericana</span>
+      <span>Caso real: <a href="https://www.colyarima.edu.co" target="_blank" rel="noopener">Colegio Integrado Yarima</a></span>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-colyarima sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/escudo.png" alt="Escudo del Colegio Integrado Yarima" width="46" height="49">
+        <span><strong>Asistencia Colyarima</strong><small>Ingreso, novedades y excusas</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto me-lg-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyecto.html">El proyecto</a></li>
+          <li class="nav-item"><a class="nav-link active" href="como-funciona.html" aria-current="page">Cómo funciona</a></li>
+          <li class="nav-item"><a class="nav-link" href="herramientas.html">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="metodologia.html">Metodología</a></li>
+          <li class="nav-item"><a class="nav-link" href="video.html">Video</a></li>
+          <li class="nav-item"><a class="nav-link" href="equipo.html">Equipo</a></li>
+        </ul>
+        <a class="btn btn-demo" href="app/index.html"><i class="bi bi-play-circle-fill"></i> Probar la aplicación</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="encabezado-pagina">
+    <div class="container">
+      <nav aria-label="Ruta de navegación"><ol class="breadcrumb mb-1">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Cómo funciona</li></ol></nav>
+      <h1>Cómo funciona</h1>
+      <p>El recorrido de un registro desde la portería hasta el celular del acudiente, rol por rol.</p>
+    </div>
+  </header>
+  <main id="contenido">
+
+    <div class="container contenido">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="mt-0">Un mismo registro, seis miradas</h2>
+          <p>Todo empieza en portería. Cuando el docente de turno pasa el carnet, ese ingreso lo ven coordinación, el docente en su lista y, si hubo novedad, el acudiente en su celular. Nadie tiene que volver a escribir lo mismo. Si un estudiante empieza a faltar, la misma información alimenta la ruta de prevención de la deserción.</p>
+          <p>En el video de la derecha se ve el recorrido completo, en el mismo orden en que se explica abajo.</p>
+        </div>
+        <div class="col-lg-6">
+          <figure class="figura">
+          <video controls preload="metadata" playsinline muted poster="img/capturas/login.png" aria-label="Recorrido por la aplicación">
+            <source src="media/recorrido.mp4" type="video/mp4">
+            Su navegador no puede reproducir este video.
+          </video>
+          <figcaption><strong>Recorrido por la aplicación.</strong> Video sin audio de un minuto: portería, acudiente, coordinación y docente.</figcaption>
+        </figure>
+        </div>
+      </div>
+
+      <hr class="my-5">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5 order-lg-2"><figure class="figura">
+          <img src="img/capturas/porteria.png" alt="Pantalla de portería" loading="lazy">
+          <figcaption><strong>Portería.</strong> Campo para el código del carnet, ficha del estudiante y botones de novedad.</figcaption>
+        </figure></div>
+        <div class="col-lg-7">
+          <h2 class="mt-0"><i class="bi bi-upc-scan text-primary"></i> Portería</h2>
+          <ol class="pasos">
+            <li>Al empezar, el docente de turno toca su nombre. La planeación de turnos la carga coordinación para todo el periodo, y después del cierre el celador hace lo mismo, así cada registro queda a nombre de quien lo hizo.</li>
+            <li>El estudiante entrega el carnet y se pasa por la pistola lectora. Si no lo trae, se busca por nombre o apellido.</li>
+            <li>Aparecen la foto en grande, el nombre, el grado y la hora, para confirmar que sí es el estudiante. Si es después de la hora de entrada de su grupo, la aplicación sugiere "Llegada tarde", salvo que tenga permiso de coordinación.</li>
+            <li>Si hay novedad, se toca el botón correspondiente. "Uniforme" pide decir qué falta y "Otra" exige escribir qué pasó.</li>
+            <li>Terminada la entrada, se cierra el ingreso y los acudientes de quienes no llegaron reciben el aviso de inasistencia.</li>
+            <li>Durante la jornada ve las salidas anticipadas autorizadas: verifica la cédula de quien recoge al estudiante y marca la hora de salida. También deja constancia cuando la familia trae un medicamento.</li>
+            <li>Si llueve y no se puede revisar la entrada, marca <strong>"Día sin control"</strong>. Ese día no se envían avisos de inasistencia, la asistencia la toman los docentes en el salón y en los reportes la fecha aparece como "Lluvia".</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="row g-5 align-items-start mt-1">
+        <div class="col-lg-4"><figure class="figura" style="max-width:330px">
+          <img src="img/capturas/acudiente.png" alt="Pantalla del acudiente en un celular con un aviso de anotación" loading="lazy">
+          <figcaption><strong>Acudiente.</strong> Vista en celular con el aviso y la opción de presentar descargos.</figcaption>
+        </figure></div>
+        <div class="col-lg-8">
+          <h2 class="mt-0"><i class="bi bi-phone text-warning"></i> Acudiente</h2>
+          <ol class="pasos">
+            <li>Entra con el mismo usuario que ya usa en la matrícula virtual, así que no tiene que recordar otra contraseña.</li>
+            <li>Ve el aviso "Anotación de convivencia registrada en portería". El detalle aparece solo dentro de la aplicación.</li>
+            <li>Marca "enterado" y, si quiere, escribe sus descargos. Esa constancia es la que se consulta si hay un reclamo al final del periodo.</li>
+            <li>Si su hijo faltó, envía la excusa con una foto o un PDF del soporte y sigue su estado en "Mis excusas".</li>
+            <li>Si tiene varios hijos en el colegio, ve una tarjeta por cada uno y puede filtrar los avisos y las excusas de cada hijo con un botón.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="row g-5 align-items-start mt-1">
+        <div class="col-lg-5 order-lg-2"><figure class="figura">
+          <img src="img/capturas/coordinacion.png" alt="Panel de coordinación" loading="lazy">
+          <figcaption><strong>Coordinación.</strong> Indicadores, alerta de otra novedad, reincidencia y excusas.</figcaption>
+        </figure></div>
+        <div class="col-lg-7">
+          <h2 class="mt-0"><i class="bi bi-clipboard-data text-danger"></i> Coordinación</h2>
+          <ol class="pasos">
+            <li>Abre el panel del día con el porcentaje de asistencia, los estudiantes sin ingreso, las novedades y las excusas por revisar.</li>
+            <li>Atiende las alertas de "Otra novedad": la deja como anotación, la maneja como falta del manual o la anula escribiendo el motivo.</li>
+            <li>Revisa la lista de reincidencia, con quienes llevan tres días seguidos con anotación.</li>
+            <li>Aprueba o rechaza excusas. Al aprobar, la falta queda justificada para todos los docentes.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="row g-5 align-items-start mt-1">
+        <div class="col-lg-5"><figure class="figura">
+          <img src="img/capturas/docente.png" alt="Lista de clase del docente" loading="lazy">
+          <figcaption><strong>Docente.</strong> Cada estudiante muestra si ingresó por portería o si tiene excusa.</figcaption>
+        </figure></div>
+        <div class="col-lg-7">
+          <h2 class="mt-0"><i class="bi bi-person-video3 text-success"></i> Docente</h2>
+          <ol class="pasos">
+            <li>Elige el grupo y la asignatura.</li>
+            <li>Quien entró por portería ya aparece presente; el docente solo desmarca a quien no está en el salón.</li>
+            <li>Si desmarca a alguien que sí entró al colegio, coordinación recibe una alerta de posible evasión de clase.</li>
+            <li>En "Seguimientos" registra llamadas, citaciones, reuniones con la familia y llamados de atención de su materia, o marca una señal de riesgo como bajo rendimiento o una situación familiar.</li>
+            <li>Si es director de grupo, ve la asistencia y el riesgo de cada estudiante, las faltas por materia, la clase de cada hora del día, su bitácora del grupo y los turnos de aseo.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="row g-5 align-items-start mt-1">
+        <div class="col-lg-5 order-lg-2"><figure class="figura">
+          <img src="img/capturas/secretaria.png" alt="Pantalla de secretaría académica con la lista de estudiantes" loading="lazy">
+          <figcaption><strong>Secretaría académica.</strong> Estudiantes, carga masiva, bitácora y acceso a todos los módulos.</figcaption>
+        </figure></div>
+        <div class="col-lg-7">
+          <h2 class="mt-0"><i class="bi bi-person-gear text-primary"></i> Secretaría académica</h2>
+          <ol class="pasos">
+            <li>Crea, edita, retira o reactiva estudiantes, con su acudiente principal. Si el acudiente ya existe con otro hijo, queda vinculado al mismo usuario.</li>
+            <li>Carga la matrícula completa desde el Excel que exporta Integra o desde la plantilla. Antes de guardar ve qué filas son nuevas, cuáles se actualizan y cuáles tienen errores.</li>
+            <li>Abre la ficha de cualquier estudiante y ve lo mismo que los demás roles: ingresos, novedades, avisos con su lectura, excusas y asistencia en cada clase.</li>
+            <li>Consulta el panel del día, portería, las listas de todos los docentes y la bitácora completa.</li>
+            <li>Carga docentes con su código de activación, la carga académica, los directores de grupo y el horario de cada grupo, que no deja guardar cruces.</li>
+            <li>Configura el calendario del año: periodos, recesos, días sin clase y jornada única. Al final del año inicia el siguiente y cada estudiante pasa de grado, sin perder el historial.</li>
+            <li>Sube las fotos, diseña el carnet del año arrastrando los campos sobre el fondo y descarga un JPG por estudiante para la impresora de PVC. Lleva el control de entregas y duplicados.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="row g-5 align-items-start mt-1">
+        <div class="col-lg-6"><figure class="figura">
+          <img src="img/capturas/reporte.png" alt="Reporte por grupo con una fila por estudiante y las letras T, U y C por día" loading="lazy">
+          <figcaption><strong>Reporte por fechas.</strong> Planilla por grupo con una fila por estudiante.</figcaption>
+        </figure></div>
+        <div class="col-lg-6">
+          <h2 class="mt-0"><i class="bi bi-file-earmark-bar-graph text-primary"></i> Reportes</h2>
+          <p>Coordinación y secretaría sacan el mismo reporte eligiendo fechas, sede y grupo. Las novedades de portería se identifican con una letra:</p>
+          <ul>
+            <li><span class="letra letra-t">T</span> llegada tarde</li>
+            <li><span class="letra letra-u">U</span> uniforme</li>
+            <li><span class="letra letra-c">C</span> sin carnet</li>
+          </ul>
+          <p>Para un periodo completo se elige <strong>"Solo totales"</strong>, con cuántas tuvo cada estudiante; para pocos días, <strong>"Detalle por día"</strong>. Las otras novedades, que son disciplinarias, van en una pestaña aparte, y también hay resumen por grupo e inasistencias. Todo se descarga en Excel o se imprime.</p>
+        </div>
+      </div>
+
+      <hr class="my-5">
+      <h2 class="mt-0"><i class="bi bi-signpost-split text-danger"></i> La ruta de prevención de la deserción</h2>
+      <p>Es el corazón de la aplicación. Cada tarde se revisa la asistencia de todos los estudiantes y, según las faltas sin excusa, el caso sube de escalón y llega a la persona que debe actuar:</p>
+      <div class="table-responsive tabla-colyarima">
+        <table class="table mb-0 align-middle">
+          <caption>Escalones de la ruta</caption>
+          <thead><tr><th scope="col">Escalón</th><th scope="col">Cuándo se activa</th><th scope="col">Quién actúa</th><th scope="col">Qué hace</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>3 faltas seguidas sin excusa</td><td>Acudiente</td><td>Recibe un aviso urgente y un recordatorio al segundo día hábil para enviar la excusa</td></tr>
+            <tr><th scope="row">2</th><td>5 seguidas u 8 en el periodo</td><td>Director de grupo</td><td>Se abre el caso; llama o se reúne con la familia y confirma dónde vive y cómo llega el estudiante</td></tr>
+            <tr><th scope="row">3</th><td>10 seguidas o 12 en el periodo</td><td>Docente orientadora</td><td>Atiende al estudiante y a la familia; sus notas son reservadas</td></tr>
+            <tr><th scope="row">4</th><td>15 seguidas</td><td>Coordinación</td><td>Acta de seguimiento, reporte en SIMPADE y oficio de remisión a la Comisaría de Familia, firmado por rectoría</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row g-5 align-items-start mt-1">
+        <div class="col-lg-6"><figure class="figura">
+          <img src="img/capturas/expediente.png" alt="Expediente de un estudiante con la escalera de la ruta, el índice de riesgo y el recorrido de seguimientos" loading="lazy">
+          <figcaption><strong>Expediente del estudiante.</strong> La escalera, el índice de riesgo y todo lo que se ha hecho, en orden de fecha.</figcaption>
+        </figure></div>
+        <div class="col-lg-6">
+          <h3 class="mt-0">El expediente</h3>
+          <p>Cada estudiante tiene un expediente con su asistencia, sus faltas día por día y el recorrido completo: llamadas, citaciones, reuniones, llamados de atención, señales de los docentes, excusas y novedades de portería. Cualquier docente que le dicte clase puede registrar un seguimiento, y el director de grupo se entera aunque no haya estado.</p>
+          <p>Las reuniones llevan lista de asistentes. La aplicación genera el acta con número consecutivo y un espacio de firma para cada persona; se imprime, se firma en la reunión y luego se sube escaneada al expediente. Así el soporte tiene validez.</p>
+          <h3>El índice de riesgo</h3>
+          <p>Suma tres fuentes y muestra los motivos, no solo un número: la <strong>asistencia</strong> (faltas, días seguidos, evasiones y llegadas tarde), las <strong>señales de los docentes</strong> (bajo rendimiento, tareas, desmotivación, situación familiar o conflictos) y el <strong>contexto</strong> (vereda y distancia, cómo llega al colegio, extraedad y repitencia).</p>
+          <figure class="figura">
+          <video controls preload="metadata" playsinline muted poster="img/capturas/ruta.png" aria-label="Ruta de deserción">
+            <source src="media/clip-ruta.mp4" type="video/mp4">
+            Su navegador no puede reproducir este video.
+          </video>
+          <figcaption><strong>Ruta de deserción.</strong> Video corto sin audio: coordinación abre el expediente, marca SIMPADE y genera el oficio de remisión.</figcaption>
+        </figure>
+        </div>
+      </div>
+      <div class="row g-5 align-items-start mt-1">
+        <div class="col-lg-6"><figure class="figura">
+          <img src="img/capturas/acta.png" alt="Acta de reunión con la familia lista para imprimir, con espacios de firma" loading="lazy">
+          <figcaption><strong>Acta para firmar.</strong> Cada acta cita su fundamento legal y protege los datos del menor.</figcaption>
+        </figure></div>
+        <div class="col-lg-6">
+          <h3 class="mt-0">Respaldo legal</h3>
+          <p>Las actas y el oficio de remisión citan la <a class="termino" href="https://www.secretariasenado.gov.co/senado/basedoc/ley_1098_2006.html" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">Ley 1098 de 2006</a> (artículos 42 y 44, sobre la permanencia escolar y el reporte a las autoridades), la Ley 115 de 1994, la Ley 1620 de 2013 y el Pacto de Convivencia del colegio. El oficio lleva la cronología de inasistencias, cada acción con su fecha y las actas firmadas como anexos. El informe de orientación solo se anexa si la orientadora lo autoriza.</p>
+          <h3>El tablero</h3>
+          <p>Coordinación, secretaría y orientación ven las cifras por sede, grupo, vereda y medio de transporte, para saber dónde se concentran las faltas y planear acciones con datos reales.</p>
+        </div>
+      </div>
+
+      <hr class="my-5">
+      <h2 class="mt-0"><i class="bi bi-calendar-week text-primary"></i> La operación de cada día</h2>
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-6"><figure class="figura">
+          <img src="img/capturas/horario.png" alt="Editor del horario semanal de un grupo con la asignatura y el docente de cada hora" loading="lazy">
+          <figcaption><strong>Horario por grupo.</strong> Con el horario, la aplicación sabe qué clase toca a cada hora y quién debe tomar lista.</figcaption>
+        </figure></div>
+        <div class="col-lg-6">
+          <ul class="chulos">
+            <li><strong>Calendario:</strong> cuatro periodos (10, 10, 10 y 8 semanas), recesos y días sin clase que cambian cada año, y festivos de Colombia calculados solos. Sin jornada única se quita la última hora de cada nivel.</li>
+            <li><strong>Permisos:</strong> coordinación da permiso de uniforme o de llegada tarde, y portería y docentes lo ven antes de anotar.</li>
+            <li><strong>Cambios de horario:</strong> si un grupo entra a la segunda hora o sale temprano, las familias reciben el aviso y portería no marca llegada tarde a ese grupo.</li>
+            <li><strong>Comunicados:</strong> acumulativas, restaurante escolar o reuniones. Lo urgente suena al momento; lo demás llega en un solo resumen al final del día, para no saturar a las familias.</li>
+            <li><strong>Salidas anticipadas:</strong> cualquier funcionario registra la llamada, solo coordinación autoriza la salida y elige con quién se va, y portería verifica la cédula. Los medicamentos los entrega la familia directamente al estudiante y queda la constancia.</li>
+            <li><strong>Aseo:</strong> el director de grupo carga los turnos y la familia sabe qué días su hijo sale unos minutos más tarde.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row g-5 align-items-start mt-1">
+        <div class="col-lg-6"><figure class="figura">
+          <img src="img/capturas/carnets.png" alt="Diseñador del carnet con la foto, los nombres, el grado y el código de barras sobre la tarjeta" loading="lazy">
+          <figcaption><strong>Diseño del carnet.</strong> Los campos se arrastran sobre el fondo y el diseño queda guardado para todo el año.</figcaption>
+        </figure></div>
+        <div class="col-lg-6">
+          <h3 class="mt-0">Fotos y carnets</h3>
+          <p>Secretaría sube las fotos una por una o todas a la vez, con el usuario de Integra como nombre de cada archivo. Cada año elige si el carnet es vertical u horizontal, sube el fondo del frente y del reverso y acomoda los campos. La aplicación descarga un JPG por estudiante al tamaño exacto de la tarjeta, listo para la impresora de PVC.</p>
+          <p>El código de barras es el usuario de Integra, así que los carnets actuales siguen sirviendo en portería. Cada duplicado queda registrado con su motivo, y se puede ver quiénes han pedido más.</p>
+        </div>
+      </div>
+
+      <h2>Quién puede hacer qué</h2>
+      <div class="table-responsive tabla-colyarima">
+        <table class="table mb-0 align-middle">
+          <caption>Permisos por rol en la primera fase</caption>
+          <thead><tr><th scope="col">Acción</th><th scope="col" class="text-center">Portería</th><th scope="col" class="text-center">Acudiente</th><th scope="col" class="text-center">Docente</th><th scope="col" class="text-center">Orientación</th><th scope="col" class="text-center">Coordinación</th><th scope="col" class="text-center">Secretaría</th></tr></thead>
+          <tbody>
+            <tr><td>Registrar ingreso y novedades</td><td class="celda-si">Sí</td><td class="celda-no">No</td><td class="celda-parcial">Ingreso, si no pasó por portería</td><td class="celda-no">No</td><td class="celda-si">Sí</td><td class="celda-si">Sí</td></tr>
+            <tr><td>Enviar excusa</td><td class="celda-no">No</td><td class="celda-si">Sí</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td></tr>
+            <tr><td>Aprobar excusa o justificar llegada tarde</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-si">Sí</td><td class="celda-si">Sí</td></tr>
+            <tr><td>Tomar lista</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-si">Sí</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-parcial">Consulta</td></tr>
+            <tr><td>Registrar seguimientos y señales de riesgo</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-parcial">De sus estudiantes</td><td class="celda-si">Sí</td><td class="celda-si">Sí</td><td class="celda-parcial">Llamadas</td></tr>
+            <tr><td>Ver notas reservadas de orientación</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-si">Sí</td><td class="celda-parcial">Solo el informe que ella comparte</td><td class="celda-no">No</td></tr>
+            <tr><td>Generar remisión a la Comisaría</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-si">Sí</td><td class="celda-parcial">Radicado</td></tr>
+            <tr><td>Dar permisos y autorizar salidas</td><td class="celda-parcial">Verifica la salida</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-si">Sí</td><td class="celda-no">No</td></tr>
+            <tr><td>Planear turnos de vigilancia</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-si">Sí</td><td class="celda-parcial">Consulta</td></tr>
+            <tr><td>Estudiantes, docentes, horarios, calendario y carnets</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-parcial">Calendario</td><td class="celda-si">Sí</td></tr>
+            <tr><td>Cambiar datos de la ficha del estudiante</td><td class="celda-no">No</td><td class="celda-no">No, se acerca a secretaría</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-si">Sí</td></tr>
+            <tr><td>Reportes, tablero y ruta de deserción</td><td class="celda-no">No</td><td class="celda-no">No</td><td class="celda-parcial">Su grupo</td><td class="celda-si">Sí</td><td class="celda-si">Sí</td><td class="celda-si">Sí</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Los colores tienen significado</h2>
+      <p>Se usan los mismos colores en toda la aplicación para que nadie tenga que leer dos veces. Se eligieron con buen <a class="termino" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">contraste</a> entre el texto y el fondo, y además cada estado lleva texto, no solo color.</p>
+      <div class="table-responsive tabla-colyarima">
+        <table class="table mb-0 align-middle">
+          <caption>Estados y colores</caption>
+          <thead><tr><th scope="col">Estado</th><th scope="col">Cómo se ve</th><th scope="col">Cuándo aparece</th></tr></thead>
+          <tbody>
+            <tr><td>Correcto</td><td><span class="estado ok"><i class="bi bi-check-circle-fill"></i> Ingresó</span></td><td>Ingreso registrado, excusa aprobada, acudiente enterado</td></tr>
+            <tr><td>Atención</td><td><span class="estado aviso"><i class="bi bi-exclamation-circle-fill"></i> Anotación</span></td><td>Novedad de portería pendiente o en revisión</td></tr>
+            <tr><td>Alerta</td><td><span class="estado alerta"><i class="bi bi-x-circle-fill"></i> Inasistencia</span></td><td>Inasistencia, reincidencia u otra novedad sin revisar</td></tr>
+            <tr><td>Información</td><td><span class="estado info"><i class="bi bi-info-circle-fill"></i> Excusa</span></td><td>Excusa enviada, ingreso repetido, avisos generales</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Si se cae el internet</h2>
+      <p>En Yarima la señal no siempre es estable, y portería no puede detenerse. Por eso la aplicación se instala en el equipo como una <a class="termino" href="https://developer.mozilla.org/es/docs/Web/Progressive_web_apps" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">aplicación web progresiva</a>: un <a class="termino" href="https://developer.mozilla.org/es/docs/Web/API/Service_Worker_API" target="_blank" rel="noopener" title="Abre una explicación en otra pestaña">service worker</a> guarda las pantallas para que abran sin conexión, y los ingresos y novedades quedan en una cola dentro del navegador. Cuando vuelve la señal, la cola se envía sola al servidor y cada registro lleva un identificador único para que no se duplique.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h2>Asistencia Colyarima</h2>
+          <p class="mb-0">Aplicación web para el control de ingreso, las novedades de portería y las excusas del Colegio Integrado Yarima, corregimiento de Yarima, San Vicente de Chucurí (Santander).</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2>Secciones</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="proyecto.html">El proyecto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="herramientas.html">Herramientas</a></li>
+            <li><a href="app/index.html">Probar la aplicación</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2>Curso</h2>
+          <p class="mb-0">Electiva I: Diseño de Aplicaciones Web I<br>Actividades 4 y 5 · Herramientas y metodología ágil<br><a href="equipo.html">Equipo de trabajo</a></p>
+        </div>
+      </div>
+      <p class="legal mb-0">Proyecto académico, no es un sitio oficial del colegio. Los estudiantes, acudientes y docentes que aparecen en la demostración son ficticios. © <span id="anio">2026</span> Liliana Reina Garzón y Jean Carlos Sandoval Rosas.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/sitio.js"></script>
+</body>
+</html>

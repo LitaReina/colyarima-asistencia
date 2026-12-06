@@ -1,0 +1,77 @@
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+      <div><h1 class="h3 mb-0">Fotos y carnets</h1><p class="text-secondary mb-0">El código de barras es el usuario de Integra, así sirven también los carnets que ya tienen los estudiantes.</p></div>
+      <a class="btn btn-sm btn-outline-primary" href="#" data-inicio><i class="bi bi-arrow-left"></i> Volver</a>
+    </div>
+    <ul class="nav nav-pills mb-3 flex-wrap" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#p-fotos" type="button" role="tab" aria-controls="p-fotos" aria-selected="true"><i class="bi bi-camera"></i> Fotos</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-diseno" type="button" role="tab" aria-controls="p-diseno" aria-selected="false"><i class="bi bi-palette"></i> Diseño del carnet</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-generar" type="button" role="tab" aria-controls="p-generar" aria-selected="false"><i class="bi bi-printer"></i> Generar para imprimir</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#p-entregas" type="button" role="tab" aria-controls="p-entregas" aria-selected="false"><i class="bi bi-card-checklist"></i> Entregas y duplicados</button></li>
+    </ul>
+    <div class="tab-content">
+      <section class="tab-pane fade show active" id="p-fotos" role="tabpanel" aria-label="Fotos">
+        <div class="panel mb-3 d-flex flex-wrap gap-3 align-items-center">
+          <div class="flex-grow-1"><strong>Cargar varias fotos a la vez</strong><div class="small text-secondary">Nombre cada archivo con el usuario de Integra del estudiante, por ejemplo <span class="mono">20414.jpg</span>. La aplicación reduce cada foto a unos 15 KB y la asigna sola.</div></div>
+          <label class="btn btn-primary mb-0"><i class="bi bi-images"></i> Elegir fotos<input type="file" id="fotos-lote" accept="image/*" multiple hidden></label>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-2"><label class="small fw-semibold" for="f-grupo-fotos">Grupo</label><select class="form-select form-select-sm w-auto" id="f-grupo-fotos"></select><span class="small" id="resumen-fotos"></span></div>
+        <div class="row g-2" id="rejilla-fotos"></div>
+        <input type="file" id="foto-una" accept="image/*" hidden>
+      </section>
+
+      <section class="tab-pane fade" id="p-diseno" role="tabpanel" aria-label="Diseño del carnet">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="panel mb-3">
+              <h2 class="h6">Tarjeta PVC (85,6 × 54 mm)</h2>
+              <div class="btn-group mb-2" role="group" aria-label="Orientación"><input type="radio" class="btn-check" name="orient" id="o-v" value="vertical"><label class="btn btn-outline-primary btn-sm" for="o-v"><i class="bi bi-phone"></i> Vertical</label>
+                <input type="radio" class="btn-check" name="orient" id="o-h" value="horizontal"><label class="btn btn-outline-primary btn-sm" for="o-h"><i class="bi bi-phone-landscape"></i> Horizontal</label></div>
+              <div class="row g-2">
+                <div class="col-6"><label class="form-label small" for="fondo-frente">Fondo del frente</label><input type="file" class="form-control form-control-sm" id="fondo-frente" accept="image/*"></div>
+                <div class="col-6"><label class="form-label small" for="fondo-reverso">Fondo del reverso</label><input type="file" class="form-control form-control-sm" id="fondo-reverso" accept="image/*"></div>
+                <div class="col-6"><label class="form-label small" for="color-fondo">Color si no hay fondo</label><input type="color" class="form-control form-control-color" id="color-fondo"></div>
+                <div class="col-6 d-flex align-items-end"><button class="btn btn-sm btn-outline-secondary w-100" id="quitar-fondos" type="button">Quitar fondos</button></div>
+              </div>
+            </div>
+            <div class="panel mb-3"><h2 class="h6">Campos del carnet</h2><p class="small text-secondary mb-2">Marque los que van. Arrástrelos sobre la tarjeta; la esquina inferior derecha cambia el tamaño.</p><div id="lista-campos"></div></div>
+            <div class="panel" id="panel-campo" hidden><h2 class="h6" id="t-campo"></h2>
+              <div class="row g-2"><div class="col-4"><label class="form-label small" for="cp-tamano">Letra</label><input type="number" step="0.2" min="1" max="20" class="form-control form-control-sm" id="cp-tamano"></div>
+                <div class="col-3"><label class="form-label small" for="cp-color">Color</label><input type="color" class="form-control form-control-color form-control-sm" id="cp-color"></div>
+                <div class="col-5"><label class="form-label small" for="cp-alinear">Alinear</label><select class="form-select form-select-sm" id="cp-alinear"><option value="left">Izquierda</option><option value="center">Centro</option><option value="right">Derecha</option></select></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="cp-negrita"><label class="form-check-label small" for="cp-negrita">Negrita</label></div></div></div></div>
+            <div class="d-flex gap-2 mt-3"><button class="btn btn-primary" id="guardar-diseno"><i class="bi bi-save"></i> Guardar diseño del año</button><button class="btn btn-outline-secondary" id="diseno-defecto" type="button">Diseño por defecto</button></div>
+          </div>
+          <div class="col-lg-7">
+            <p class="small text-secondary mb-2">Vista previa con un estudiante de ejemplo.</p>
+            <div class="d-flex flex-wrap gap-3 align-items-start">
+              <div class="lienzo-carnet" id="lienzo"><canvas id="cv-frente"></canvas><div class="capa-campos" id="capa"></div></div>
+              <div><div class="small fw-semibold mb-1">Reverso</div><canvas id="cv-reverso" class="carnet-mini"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-pane fade" id="p-generar" role="tabpanel" aria-label="Generar para imprimir">
+        <div class="panel mb-3"><div class="row g-2 align-items-end">
+          <div class="col-md-3"><label class="form-label" for="g-grupo">Grupo</label><select class="form-select" id="g-grupo"></select></div>
+          <div class="col-md-9 d-flex flex-wrap gap-2"><button class="btn btn-primary" id="btn-zip"><i class="bi bi-file-zip"></i> Descargar JPG del grupo (ZIP)</button><button class="btn btn-outline-primary" id="btn-reverso"><i class="bi bi-file-image"></i> Descargar reverso (JPG)</button><button class="btn btn-outline-success" id="btn-entregados"><i class="bi bi-check2-square"></i> Marcar el grupo como entregado</button></div>
+        </div><p class="small text-secondary mt-2 mb-0">Cada JPG sale al tamaño exacto de la tarjeta a 300 ppp (1011 × 638 px), listo para la impresora de PVC. El archivo se llama con el usuario de Integra y el nombre del estudiante.</p></div>
+        <div id="estado-gen" class="small mb-2" role="status"></div>
+        <div class="d-flex flex-wrap gap-3" id="previas"></div>
+      </section>
+
+      <section class="tab-pane fade" id="p-entregas" role="tabpanel" aria-label="Entregas y duplicados">
+        <div class="row g-3 mb-3" id="kpis-carnet"></div>
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <form class="panel mb-3" id="form-dup" novalidate><h2 class="h6"><i class="bi bi-files"></i> Expedir duplicado</h2>
+              <label class="form-label" for="du-est">Estudiante</label><input class="form-control mb-2" id="du-est" list="lista-est-c"><datalist id="lista-est-c"></datalist>
+              <label class="form-label" for="du-motivo">Motivo</label><select class="form-select mb-2" id="du-motivo"></select>
+              <label class="form-label" for="du-obs">Observación</label><input class="form-control mb-3" id="du-obs" maxlength="200">
+              <button class="btn btn-primary w-100"><i class="bi bi-save"></i> Registrar y descargar el JPG</button></form>
+            <section class="panel"><h2 class="h6">Quiénes han pedido más duplicados</h2><div id="mas-dup"></div></section>
+          </div>
+          <div class="col-lg-7"><section class="panel"><h2 class="h6">Historial del año</h2><div class="table-responsive tabla-colyarima"><table class="table table-sm mb-0"><thead><tr><th scope="col">Fecha</th><th scope="col">Estudiante</th><th scope="col">Tipo</th><th scope="col">Motivo</th></tr></thead><tbody id="tabla-entregas"></tbody></table></div></section></div>
+        </div>
+      </section>
+    </div>

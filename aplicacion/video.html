@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video de demostración · Asistencia Colyarima</title>
+  <meta name="description" content="Video en el que el equipo explica la creación del sitio y muestra la aplicación.">
+  <meta name="theme-color" content="#083f6e">
+  <link rel="icon" href="img/escudo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="franja-institucional py-1">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span><i class="bi bi-mortarboard"></i> Proyecto académico · Corporación Universitaria Iberoamericana</span>
+      <span>Caso real: <a href="https://www.colyarima.edu.co" target="_blank" rel="noopener">Colegio Integrado Yarima</a></span>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-colyarima sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/escudo.png" alt="Escudo del Colegio Integrado Yarima" width="46" height="49">
+        <span><strong>Asistencia Colyarima</strong><small>Ingreso, novedades y excusas</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto me-lg-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyecto.html">El proyecto</a></li>
+          <li class="nav-item"><a class="nav-link" href="como-funciona.html">Cómo funciona</a></li>
+          <li class="nav-item"><a class="nav-link" href="herramientas.html">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="metodologia.html">Metodología</a></li>
+          <li class="nav-item"><a class="nav-link active" href="video.html" aria-current="page">Video</a></li>
+          <li class="nav-item"><a class="nav-link" href="equipo.html">Equipo</a></li>
+        </ul>
+        <a class="btn btn-demo" href="app/index.html"><i class="bi bi-play-circle-fill"></i> Probar la aplicación</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="encabezado-pagina">
+    <div class="container">
+      <nav aria-label="Ruta de navegación"><ol class="breadcrumb mb-1">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Video</li></ol></nav>
+      <h1>Video de demostración</h1>
+      <p>El equipo explica cómo creó el sitio y muestra la aplicación funcionando.</p>
+    </div>
+  </header>
+  <main id="contenido">
+
+    <div class="container contenido">
+      <div class="row g-5">
+        <div class="col-lg-8">
+          <h2 class="mt-0">Demostración del proyecto</h2>
+          <div class="marco-video" data-video-principal>
+            <video controls preload="metadata" playsinline muted poster="img/capturas/login.png" class="w-100 d-block" aria-label="Recorrido por la aplicación">
+              <source src="media/recorrido.mp4" type="video/mp4">
+              Su navegador no puede reproducir este video.
+            </video>
+          </div>
+          <p class="mt-3"><a class="btn btn-danger btn-lg" href="https://youtu.be/0XLp6ebitZs" target="_blank" rel="noopener"><i class="bi bi-youtube"></i> Ver el video en YouTube</a></p>
+          <p class="small text-secondary">Video narrado por Liliana Reina Garzón y Jean Carlos Sandoval Rosas: cómo construimos el sitio, por qué elegimos cada herramienta y la aplicación funcionando.</p>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="mt-0 h4">Qué se ve en el video</h2>
+          <ol>
+            <li>El problema: asistencia en papel, directores que no ven a diario a sus estudiantes y deserción que se nota tarde.</li>
+            <li>Las herramientas y por qué elegimos cada una.</li>
+            <li>La estructura del código por módulos y la capa de datos.</li>
+            <li>La aplicación con sus seis roles, la ruta de deserción con el expediente y las actas, y los carnets.</li>
+            <li>La publicación en Netlify y la versión con MySQL.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2>Quién explica cada parte</h2>
+      <div class="table-responsive tabla-colyarima">
+        <table class="table mb-0">
+          <caption>Partes del video por integrante</caption>
+          <thead><tr><th scope="col">Parte</th><th scope="col">Tema</th><th scope="col">Presenta</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Problema del colegio y objetivo de la aplicación</td><td>Liliana Reina Garzón</td></tr>
+            <tr><td>2</td><td>Herramientas, Bootstrap y diseño adaptable</td><td>Jean Carlos Sandoval Rosas</td></tr>
+            <tr><td>3</td><td>Organización del código y base de datos</td><td>Liliana Reina Garzón</td></tr>
+            <tr><td>4</td><td>Demostración de portería, acudiente, docente, coordinación, ruta de deserción, secretaría y carnets</td><td>Los dos integrantes</td></tr>
+            <tr><td>5</td><td>Publicación en el hosting y cierre</td><td>Jean Carlos Sandoval Rosas</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Videos cortos por rol</h2>
+      <div class="row g-4">
+        <div class="col-md-4"><figure class="figura">
+          <video controls preload="metadata" playsinline muted poster="img/capturas/porteria.png" aria-label="Portería">
+            <source src="media/clip-porteria.mp4" type="video/mp4">
+            Su navegador no puede reproducir este video.
+          </video>
+          <figcaption><strong>Portería.</strong> Registro de ingreso y novedad.</figcaption>
+        </figure></div>
+        <div class="col-md-4"><figure class="figura">
+          <video controls preload="metadata" playsinline muted poster="img/capturas/acudiente.png" aria-label="Acudiente">
+            <source src="media/clip-acudiente.mp4" type="video/mp4">
+            Su navegador no puede reproducir este video.
+          </video>
+          <figcaption><strong>Acudiente.</strong> Aviso en el celular y acuse de enterado.</figcaption>
+        </figure></div>
+        <div class="col-md-4"><figure class="figura">
+          <video controls preload="metadata" playsinline muted poster="img/capturas/coordinacion.png" aria-label="Coordinación">
+            <source src="media/clip-coordinacion.mp4" type="video/mp4">
+            Su navegador no puede reproducir este video.
+          </video>
+          <figcaption><strong>Coordinación.</strong> Alerta, decisión y revisión de una excusa.</figcaption>
+        </figure></div>
+        <div class="col-md-6 col-lg-4"><figure class="figura">
+          <video controls preload="metadata" playsinline muted poster="img/capturas/ruta.png" aria-label="Ruta de deserción">
+            <source src="media/clip-ruta.mp4" type="video/mp4">
+            Su navegador no puede reproducir este video.
+          </video>
+          <figcaption><strong>Ruta de deserción.</strong> Expediente, SIMPADE y oficio de remisión.</figcaption>
+        </figure></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h2>Asistencia Colyarima</h2>
+          <p class="mb-0">Aplicación web para el control de ingreso, las novedades de portería y las excusas del Colegio Integrado Yarima, corregimiento de Yarima, San Vicente de Chucurí (Santander).</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2>Secciones</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="proyecto.html">El proyecto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="herramientas.html">Herramientas</a></li>
+            <li><a href="app/index.html">Probar la aplicación</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2>Curso</h2>
+          <p class="mb-0">Electiva I: Diseño de Aplicaciones Web I<br>Actividades 4 y 5 · Herramientas y metodología ágil<br><a href="equipo.html">Equipo de trabajo</a></p>
+        </div>
+      </div>
+      <p class="legal mb-0">Proyecto académico, no es un sitio oficial del colegio. Los estudiantes, acudientes y docentes que aparecen en la demostración son ficticios. © <span id="anio">2026</span> Liliana Reina Garzón y Jean Carlos Sandoval Rosas.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/sitio.js"></script>
+</body>
+</html>

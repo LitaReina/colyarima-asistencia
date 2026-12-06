@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipo · Asistencia Colyarima</title>
+  <meta name="description" content="Creadores y créditos del proyecto Asistencia Colyarima.">
+  <meta name="theme-color" content="#083f6e">
+  <link rel="icon" href="img/escudo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/fuentes/fuentes.css">
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="franja-institucional py-1">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span><i class="bi bi-mortarboard"></i> Proyecto académico · Corporación Universitaria Iberoamericana</span>
+      <span>Caso real: <a href="https://www.colyarima.edu.co" target="_blank" rel="noopener">Colegio Integrado Yarima</a></span>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-colyarima sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/escudo.png" alt="Escudo del Colegio Integrado Yarima" width="46" height="49">
+        <span><strong>Asistencia Colyarima</strong><small>Ingreso, novedades y excusas</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir el menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto me-lg-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="proyecto.html">El proyecto</a></li>
+          <li class="nav-item"><a class="nav-link" href="como-funciona.html">Cómo funciona</a></li>
+          <li class="nav-item"><a class="nav-link" href="herramientas.html">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="metodologia.html">Metodología</a></li>
+          <li class="nav-item"><a class="nav-link" href="video.html">Video</a></li>
+          <li class="nav-item"><a class="nav-link active" href="equipo.html" aria-current="page">Equipo</a></li>
+        </ul>
+        <a class="btn btn-demo" href="app/index.html"><i class="bi bi-play-circle-fill"></i> Probar la aplicación</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="encabezado-pagina">
+    <div class="container">
+      <nav aria-label="Ruta de navegación"><ol class="breadcrumb mb-1">
+        <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Equipo</li></ol></nav>
+      <h1>Equipo y créditos</h1>
+      <p>Quiénes hicimos el proyecto y qué aportó cada uno.</p>
+    </div>
+  </header>
+  <main id="contenido">
+
+    <div class="container contenido">
+      <h2 class="mt-0">Creadores del proyecto</h2>
+      <p>Asistencia Colyarima la crearon dos estudiantes de Ingeniería de Software para el Colegio Integrado Yarima, donde nació la necesidad.</p>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="tarjeta">
+            <div class="d-flex align-items-center gap-3 mb-2"><span class="avatar" style="background:var(--azul)">LR</span>
+              <div><h3 class="m-0">Liliana Reina Garzón</h3><span class="text-secondary">Estudiante de Ingeniería de Software</span></div></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="tarjeta">
+            <div class="d-flex align-items-center gap-3 mb-2"><span class="avatar" style="background:var(--verde)">JS</span>
+              <div><h3 class="m-0">Jean Carlos Sandoval Rosas</h3><span class="text-secondary">Estudiante de Ingeniería de Software</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-5 mt-1">
+        <div class="col-lg-7">
+          <h2>Trabajo anterior</h2>
+          <p>Este sitio continúa la Actividad 2, en la que hicimos el análisis del proyecto y el <a href="https://litareina.github.io/colyarima-asistencia/" target="_blank" rel="noopener">prototipo tipo wireframe</a> con las veintisiete pantallas de la aplicación. En esta entrega programamos las que más se usan.</p>
+
+          <h2>Uso de inteligencia artificial</h2>
+          <p>Usamos Claude, de Anthropic, como apoyo para programar partes del código y revisar la redacción. Las reglas del proceso, las decisiones de diseño y la revisión de cada pantalla fueron del equipo, y en el video cada integrante explica la parte que trabajó.</p>
+
+          <h2>Lecturas del curso</h2>
+          <ul class="small">
+            <li>Deaton, M. (2008). Stylin' with CSS: A designer's guide. <em>Technical Communication, 55</em>(1), 78–79.</li>
+            <li>Hawley, T. (2012). The complete idiot's guide to HTML5 and CSS3. <em>Technical Communication</em>.</li>
+            <li>Houser, A. (2014). How HTML5, CSS3, and JavaScript are changing the web. <em>Intercom, 61</em>.</li>
+          </ul>
+        </div>
+        <div class="col-lg-5">
+          <h2>La aplicación en acción</h2>
+          <figure class="figura">
+          <video controls preload="metadata" playsinline muted poster="img/capturas/coordinacion.png" aria-label="Coordinación">
+            <source src="media/clip-coordinacion.mp4" type="video/mp4">
+            Su navegador no puede reproducir este video.
+          </video>
+          <figcaption><strong>Coordinación.</strong> Video corto sin audio: coordinación atiende una alerta y aprueba una excusa.</figcaption>
+        </figure>
+          <div class="destacado azul small"><strong>Curso:</strong> Electiva I: Diseño de Aplicaciones Web I<br><strong>Docente:</strong> Diana Marcela Toquica Rodríguez<br><strong>Programa:</strong> Ingeniería de Software, Corporación Universitaria Iberoamericana</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h2>Asistencia Colyarima</h2>
+          <p class="mb-0">Aplicación web para el control de ingreso, las novedades de portería y las excusas del Colegio Integrado Yarima, corregimiento de Yarima, San Vicente de Chucurí (Santander).</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2>Secciones</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="proyecto.html">El proyecto</a></li>
+            <li><a href="como-funciona.html">Cómo funciona</a></li>
+            <li><a href="herramientas.html">Herramientas</a></li>
+            <li><a href="app/index.html">Probar la aplicación</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2>Curso</h2>
+          <p class="mb-0">Electiva I: Diseño de Aplicaciones Web I<br>Actividades 4 y 5 · Herramientas y metodología ágil<br><a href="equipo.html">Equipo de trabajo</a></p>
+        </div>
+      </div>
+      <p class="legal mb-0">Proyecto académico, no es un sitio oficial del colegio. Los estudiantes, acudientes y docentes que aparecen en la demostración son ficticios. © <span id="anio">2026</span> Liliana Reina Garzón y Jean Carlos Sandoval Rosas.</p>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/sitio.js"></script>
+</body>
+</html>
